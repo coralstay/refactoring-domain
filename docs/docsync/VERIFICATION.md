@@ -21,14 +21,17 @@ updated_date: '2026-12-19'
 | :--- | :--- |
 | **대상 저장소** | `coralstay/refactoring-domain` |
 | **프로젝트 유형** | `cli_engine` |
-| **종합 판정** | **`PASS`** (`0/0` 스냅샷 통과) |
-| **단일 사실 원장 (`facts.v1.json`)** | `docs/docsync/facts.v1.json` (`SHA-256` `6a174e8652c1fddd...`) |
+| **종합 판정** | **`PASS`** (`2/2` 스냅샷 통과) |
+| **단일 사실 원장 (`facts.v1.json`)** | `docs/docsync/facts.v1.json` (`SHA-256` `b3102cf5a6b408b0...`) |
 | **증거 매니페스트 (`evidence.v1.json`)** | `docs/docsync/evidence.v1.json` |
 | **구 포맷 아카이브 (`.legacy`)** | `docs/.legacy` |
 
 ## 2. 기계 실측 스냅샷 (`snapshot_report` · 원시 파일 재파싱 봉인)
 
-- *(원시 스냅샷 수집기 없음 — 프로젝트 문서 매트릭스 및 포맷 검증 모드)*
+| 검증 항목 | 판정 | 출처 | 기계 추출 수치 | 원시 경로 | `SHA-256` |
+| :--- | :---: | :---: | :--- | :--- | :--- |
+| **비밀 키 유출 감사 (gitleaks)** | `PASS` | `collected` | 발견 0건 | `docs/docsync/raw/gitleaks.json` | `37517e5f3dc66819...` |
+| **단위·종단·하드닝·오라클·진화 루프 테스트 스위트 (unittest)** | `PASS` | `collected` | 54/57 통과 (11 스위트) | `docs/docsync/raw/unittest.junit.xml` | `ef0d403f03adbe0e...` |
 
 ## 3. 재현 및 무결성 검증 명령
 

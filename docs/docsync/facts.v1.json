@@ -4,5 +4,29 @@
   "overall_status": "PASS",
   "repository": "coralstay/refactoring-domain",
   "schema_version": 1,
-  "snapshots": []
+  "snapshots": [
+    {
+      "id": "gitleaks",
+      "kind": "security_findings.v1",
+      "metrics": {
+        "findings": 0
+      },
+      "status": "PASS",
+      "title": "비밀 키 유출 감사 (gitleaks)"
+    },
+    {
+      "id": "unittest_suite",
+      "kind": "test_suite.v1",
+      "metrics": {
+        "errors": 0,
+        "failures": 0,
+        "passed": 54,
+        "skipped": 3,
+        "suites": 11,
+        "tests": 57
+      },
+      "status": "PASS",
+      "title": "단위·종단·하드닝·오라클·진화 루프 테스트 스위트 (unittest)"
+    }
+  ]
 }

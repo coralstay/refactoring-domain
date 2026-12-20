@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+  <testsuite name="tests.test_checker_hardening.CheckerHardeningTests" tests="6" failures="0" errors="0" skipped="0">
+    <testcase classname="tests.test_checker_hardening.CheckerHardeningTests" name="test_broken_spec_gap_traceability_fails_conv06" />
+    <testcase classname="tests.test_checker_hardening.CheckerHardeningTests" name="test_missing_invariants_and_optional_approval_warn_vs_strict_fail" />
+    <testcase classname="tests.test_checker_hardening.CheckerHardeningTests" name="test_open_counterexample_preview_caps_at_five_and_last_run_missing_fails" />
+    <testcase classname="tests.test_checker_hardening.CheckerHardeningTests" name="test_purity_ceiling_strict_vs_non_strict_and_default_zero" />
+    <testcase classname="tests.test_checker_hardening.CheckerHardeningTests" name="test_require_approval_true_fails_even_when_strict_false" />
+    <testcase classname="tests.test_checker_hardening.CheckerHardeningTests" name="test_unpinned_code_bug_fails_conv03_while_tool_gap_passes" />
+  </testsuite>
+  <testsuite name="tests.test_cli_contract.CliContractTests" tests="4" failures="0" errors="0" skipped="0">
+    <testcase classname="tests.test_cli_contract.CliContractTests" name="test_bounded_stdin_rejects_oversized_input" />
+    <testcase classname="tests.test_cli_contract.CliContractTests" name="test_help_and_version_contracts" />
+    <testcase classname="tests.test_cli_contract.CliContractTests" name="test_json_envelope_and_ndjson_and_from_stdin" />
+    <testcase classname="tests.test_cli_contract.CliContractTests" name="test_unknown_flag_exits_usage_without_traceback" />
+  </testsuite>
+  <testsuite name="tests.test_evolve.EvolveOuterLoopTests" tests="2" failures="0" errors="0" skipped="0">
+    <testcase classname="tests.test_evolve.EvolveOuterLoopTests" name="test_builtin_corpus_passes_strict" />
+    <testcase classname="tests.test_evolve.EvolveOuterLoopTests" name="test_tool_gap_extraction_and_baseline_transitions" />
+  </testsuite>
+  <testsuite name="tests.test_evolve_hardening.EvolveHardeningTests" tests="6" failures="0" errors="0" skipped="0">
+    <testcase classname="tests.test_evolve_hardening.EvolveHardeningTests" name="test_compute_transition_all_six_cases" />
+    <testcase classname="tests.test_evolve_hardening.EvolveHardeningTests" name="test_discover_fixtures_ignores_bak_git_and_symlinks" />
+    <testcase classname="tests.test_evolve_hardening.EvolveHardeningTests" name="test_expand_command_and_resolve_tool_binary" />
+    <testcase classname="tests.test_evolve_hardening.EvolveHardeningTests" name="test_json_assertions_stdout_stderr_and_error_cases" />
+    <testcase classname="tests.test_evolve_hardening.EvolveHardeningTests" name="test_lookup_json_path_and_bounded_expectations" />
+    <testcase classname="tests.test_evolve_hardening.EvolveHardeningTests" name="test_run_evolve_corpus_errors_filters_strict_skip_and_assertions" />
+  </testsuite>
+  <testsuite name="tests.test_ledger_hardening.LedgerHardeningTests" tests="6" failures="0" errors="0" skipped="0">
+    <testcase classname="tests.test_ledger_hardening.LedgerHardeningTests" name="test_file_sha256_and_fingerprint_exclusion_and_git_head" />
+    <testcase classname="tests.test_ledger_hardening.LedgerHardeningTests" name="test_is_quarantined_path_detects_bak_and_excluded_dirs" />
+    <testcase classname="tests.test_ledger_hardening.LedgerHardeningTests" name="test_load_config_defaults_and_resolve_invariants_path" />
+    <testcase classname="tests.test_ledger_hardening.LedgerHardeningTests" name="test_read_write_json_and_error_paths" />
+    <testcase classname="tests.test_ledger_hardening.LedgerHardeningTests" name="test_read_write_jsonl_line_numbers_and_errors" />
+    <testcase classname="tests.test_ledger_hardening.LedgerHardeningTests" name="test_resolve_repo_root_and_custom_ledger_dir" />
+  </testsuite>
+  <testsuite name="tests.test_loop_e2e.InnerLoopEndToEndTests" tests="2" failures="0" errors="0" skipped="0">
+    <testcase classname="tests.test_loop_e2e.InnerLoopEndToEndTests" name="test_full_falsification_ratchet_and_convergence_cycle" />
+    <testcase classname="tests.test_loop_e2e.InnerLoopEndToEndTests" name="test_spec_gap_requires_real_req_id_and_incident_import_pins_seed" />
+  </testsuite>
+  <testsuite name="tests.test_oracle_hardening.OracleHardeningTests" tests="7" failures="0" errors="0" skipped="0">
+    <testcase classname="tests.test_oracle_hardening.OracleHardeningTests" name="test_generate_inputs_via_command_paths" />
+    <testcase classname="tests.test_oracle_hardening.OracleHardeningTests" name="test_generate_seeded_value_all_types_and_determinism" />
+    <testcase classname="tests.test_oracle_hardening.OracleHardeningTests" name="test_parse_jsonl_responses_and_invoke_adapter_errors" />
+    <testcase classname="tests.test_oracle_hardening.OracleHardeningTests" name="test_run_external_verifier_all_outcomes" />
+    <testcase classname="tests.test_oracle_hardening.OracleHardeningTests" name="test_run_verification_loop_generator_pinned_fallback_and_dry_run" />
+    <testcase classname="tests.test_oracle_hardening.OracleHardeningTests" name="test_seed_comparison_defaults_single_failure_and_persisted_last_run" />
+    <testcase classname="tests.test_oracle_hardening.OracleHardeningTests" name="test_upsert_open_counterexample_dedup_and_reopen" />
+  </testsuite>
+  <testsuite name="tests.test_probe.ProbeTests" tests="6" failures="0" errors="0" skipped="0">
+    <testcase classname="tests.test_probe.ProbeTests" name="test_corpus_directory_is_excluded_when_scanning_repo_root" />
+    <testcase classname="tests.test_probe.ProbeTests" name="test_git_temporal_coupling_detects_cross_dir_cochanges" />
+    <testcase classname="tests.test_probe.ProbeTests" name="test_multilang_impurities_detected_and_comments_ignored" />
+    <testcase classname="tests.test_probe.ProbeTests" name="test_pure_python_domain_core_reports_zero_impurities" />
+    <testcase classname="tests.test_probe.ProbeTests" name="test_python_detects_all_five_nondeterminism_factors" />
+    <testcase classname="tests.test_probe.ProbeTests" name="test_quarantined_bak_and_symlinks_are_excluded" />
+  </testsuite>
+  <testsuite name="tests.test_probe_hardening.ProbeHardeningTests" tests="5" failures="0" errors="0" skipped="0">
+    <testcase classname="tests.test_probe_hardening.ProbeHardeningTests" name="test_auto_detect_depth_limit_and_fallback_and_non_git" />
+    <testcase classname="tests.test_probe_hardening.ProbeHardeningTests" name="test_coupling_thresholds_and_bulk_commit_filtering_and_skip_git_false" />
+    <testcase classname="tests.test_probe_hardening.ProbeHardeningTests" name="test_detect_host_tools_returns_consistent_availability_records" />
+    <testcase classname="tests.test_probe_hardening.ProbeHardeningTests" name="test_python_ast_from_imports_and_direct_calls_and_syntax_error" />
+    <testcase classname="tests.test_probe_hardening.ProbeHardeningTests" name="test_single_file_and_test_filename_filters_and_outside_path_ignored" />
+  </testsuite>
+  <testsuite name="tests.test_templates.TemplateScaffoldingAndSmokeTests" tests="8" failures="0" errors="0" skipped="3">
+    <testcase classname="tests.test_templates.TemplateScaffoldingAndSmokeTests" name="test_alloy_template_proves_unsat_assertion">
+      <skipped message="runtime blocked in sandbox" />
+    </testcase>
+    <testcase classname="tests.test_templates.TemplateScaffoldingAndSmokeTests" name="test_diff_adapter_template_executes_jsonl_protocol" />
+    <testcase classname="tests.test_templates.TemplateScaffoldingAndSmokeTests" name="test_equiv_z3_template_proves_unsat_equivalence" />
+    <testcase classname="tests.test_templates.TemplateScaffoldingAndSmokeTests" name="test_init_all_deploys_all_templates_including_tla_cfg_and_quint" />
+    <testcase classname="tests.test_templates.TemplateScaffoldingAndSmokeTests" name="test_init_tla_deploys_both_spec_and_cfg" />
+    <testcase classname="tests.test_templates.TemplateScaffoldingAndSmokeTests" name="test_lean4_template_compiles_and_runs_oracle_loop">
+      <skipped message="runtime blocked in sandbox" />
+    </testcase>
+    <testcase classname="tests.test_templates.TemplateScaffoldingAndSmokeTests" name="test_quint_template_typechecks_and_runs_offline" />
+    <testcase classname="tests.test_templates.TemplateScaffoldingAndSmokeTests" name="test_tla_template_passes_tlc_model_checking">
+      <skipped message="Java runtime unavailable in current environment" />
+    </testcase>
+  </testsuite>
+  <testsuite name="tests.test_triage_hardening.TriageHardeningTests" tests="5" failures="0" errors="0" skipped="0">
+    <testcase classname="tests.test_triage_hardening.TriageHardeningTests" name="test_approve_invariants_validation_dry_run_and_write" />
+    <testcase classname="tests.test_triage_hardening.TriageHardeningTests" name="test_import_incident_validation_pin_seed_and_deduplication" />
+    <testcase classname="tests.test_triage_hardening.TriageHardeningTests" name="test_resolve_code_bug_idempotency_and_dry_run_and_errors" />
+    <testcase classname="tests.test_triage_hardening.TriageHardeningTests" name="test_resolve_spec_gap_all_guards_and_dry_run" />
+    <testcase classname="tests.test_triage_hardening.TriageHardeningTests" name="test_resolve_tool_gap_all_targets_and_dry_run" />
+  </testsuite>
+</testsuites>
