@@ -17,7 +17,7 @@ updated_date: '2026-12-20'
 
 - **소개**: **도메인 로직 리팩토링(Domain Refactoring) 전용** 무의존성 `Python 3.9+` 명령줄 인터페이스입니다. `req-lint` ➔ `refactoring-mechanical` ➔ `refactoring-domain` 3단 보편 파이프라인의 3축을 담당하며, **개별 저장소의 반례 주도 수렴 루프(내부 루프)**와 **도구 3종 자체의 회귀 코퍼스 진화 루프(외부 루프)**를 단일 원장(`.refactoring-domain/`)으로 연결합니다.
 - **실측 · 특징**: 시스템 `Python 3.9` 이상 표준 라이브러리 단독 실행(외부 패키지 의존성 `0`건 · 네트워크 호출 `0`건), 6개 서브커맨드(`init` · `probe` · `run` · `triage` · `check` · `evolve`), `NONDET-01`~`NONDET-05` 도메인 코어 비결정성 5요소 정적 스캐너, `Git` 시간적 결합도 분석기, 언어 무관 줄 단위 `JSON` 시드 차분 오라클 러너, `CONV-01`~`CONV-06` 상태 기반 수렴 게이트, `CLI-01`~`CLI-09` 및 `AE-01`~`AE-09` 규격 준수.
-- **설치 · CLI**: [`./refactoring-domain.py`](refactoring-domain.py) (`~/githubs/bin/refactoring-domain` 심볼릭 링크 · `v0.1.0`) · [`schemas/`](schemas/) 계약 5종 · [`templates/`](templates/) 업종 중립 보편 템플릿 6종 · [`corpus/`](corpus/) 3종 도구 교차 회귀 코퍼스 6종
+- **설치 · CLI**: [`./refactoring-domain.py`](refactoring-domain.py) (`~/githubs/bin/refactoring-domain` 심볼릭 링크 · `v0.1.0`) · [`schemas/`](schemas/) 계약 5종 · [`templates/`](templates/) 업종 중립 보편 템플릿 8종 · [`corpus/`](corpus/) 3종 도구 교차 회귀 코퍼스 7종
 - **설계 · 운영 문서**: [상세 아키텍처 · 운영 가이드 (`docs/GUIDE.md`)](docs/GUIDE.md) · [보안 · 실행 경계 (`docs/security-boundary.md`)](docs/security-boundary.md) · [전체 문서 색인 (`docs/README.md`)](docs/README.md)
 - **실측 · 근거**: [표준 검증 리포트 (`docs/docsync/VERIFICATION.md`)](docs/docsync/VERIFICATION.md) · [단일 사실 원장 (`docs/docsync/facts.v1.json`)](docs/docsync/facts.v1.json) · [참고 정본 (`docs/references.md`)](docs/references.md) · [`LICENSE`](LICENSE)
 
@@ -38,7 +38,7 @@ flowchart LR
 
 | 서브커맨드 | 역할 | 영구 원장 영향 |
 | :--- | :--- | :--- |
-| **`init`** | `.refactoring-domain/` 4종 원장과 업종 중립 템플릿(`TLA+` · `Alloy 6` · `Lean 4` · `Z3` · `JSON` 차분 어댑터) 비파괴 배치 | `config.json`, `invariants.md`, `seeds.jsonl`, `triage.jsonl` |
+| **`init`** | `.refactoring-domain/` 4종 원장과 업종 중립 템플릿(`TLA+` · `Quint` · `Alloy 6` · `Lean 4` · `Z3` · `JSON` 차분 어댑터) 비파괴 배치 | `config.json`, `invariants.md`, `seeds.jsonl`, `triage.jsonl` |
 | **`probe`** | `Git` 시간적 결합도, 도메인 코어 비결정성 5요소(`NONDET-01`~`05`), 호스트 보편 도구 탐지 | 읽기 전용 |
 | **`run`** | `seeds.jsonl` 영구 시드 선행 재실행, 줄 단위 `JSON` 시드 차분 오라클 및 외부 보편 검증기 실행 | `triage.jsonl` (`open` 기록), `last_run.json` |
 | **`triage`** | `open` 반례 3갈래 분류(`resolve`), `invariants.md` 사람 승인 `SHA-256` 봉인(`approve-spec`), `troubleshooting` 사고 편입(`import-incident`) | `triage.jsonl`, `seeds.jsonl`, `approval.json`, `tool-fixtures/` |
@@ -63,11 +63,11 @@ refactoring-domain/
 │   ├── evolve.py                  # 외부 루프 다중 도구 회귀 코퍼스 실행 및 기준선 대조
 │   ├── scaffolder.py              # init 원장 및 보편 템플릿 비파괴 배치
 │   └── cli.py                     # 표준 6절 도움말 및 6개 서브커맨드 라우터
-├── templates/                     # 업종 중립 보편 템플릿 6종 (invariants.md · spec.tla · model.als · Oracle.lean · equiv_z3.py · diff_adapter.py)
+├── templates/                     # 업종 중립 보편 템플릿 8종 (invariants.md · spec.tla · spec.cfg · spec.qnt · model.als · Oracle.lean · equiv_z3.py · diff_adapter.py)
 ├── schemas/                       # JSON Schema 2020-12 계약 5종
-├── corpus/                        # 외부 루프 3종 교차 회귀 픽스처 6종 (refactoring-domain 4 · req-lint 1 · refactoring-mechanical 1)
+├── corpus/                        # 외부 루프 3종 교차 회귀 픽스처 7종 (refactoring-domain 5 · req-lint 1 · refactoring-mechanical 1)
 ├── docs/                          # GUIDE.md · security-boundary.md · README.md · docsync/
-├── tests/                         # probe · 내부 루프 종단 · 외부 루프 evolve · 변이 강화 · CLI-01~09 계약 테스트 6개 스위트
+├── tests/                         # probe · 내부 루프 종단 · 외부 루프 evolve · 템플릿 실도구 스모크 · 변이 강화 · CLI-01~09 계약 테스트 11개 스위트
 ├── .docsync.json · .source-header.json · pyproject.toml
 └── LICENSE                        # GNU AGPL-3.0-only
 ```

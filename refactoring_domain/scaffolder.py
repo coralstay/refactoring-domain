@@ -8,7 +8,7 @@
 # updated_date: '2026-12-20'
 # ---
 # [왜] 어느 저장소에서나 동일한 구조로 반례 주도 도메인 리팩토링 루프를 즉시 시작할 수 있도록 초기 원장과 업종 중립 템플릿을 비파괴적으로 배치한다.
-# [동작] 기존 파일은 덮어쓰지 않고(--force 지정 시에만 덮어쓰기) .refactoring-domain/ 4종 파일과 선택된 보편 템플릿(tla·alloy·lean4·z3·oracle)을 복사한다.
+# [동작] 기존 파일은 덮어쓰지 않고(--force 지정 시에만 덮어쓰기) .refactoring-domain/ 4종 파일과 선택된 보편 템플릿(tla·quint·alloy·lean4·z3·oracle)을 복사한다.
 # [확인] tests/test_loop_e2e.py에서 init 실행 후 파일 생성, 중복 실행 시 기존 시드·승인 파일 보호, --dry-run 무변경 동작을 검증한다.
 # [한계] 대상 저장소의 언어별 실제 어댑터 연결 명령(reference_cmd/candidate_cmd)은 저장소 구조에 맞게 사용자가 config.json에 지정한다.
 
@@ -29,12 +29,13 @@ from refactoring_domain.ledger import (
     write_json_file,
 )
 
-TEMPLATE_FILES: dict[str, tuple[str, str]] = {
-    "tla": ("spec.tla", "specs/spec.tla"),
-    "alloy": ("model.als", "specs/model.als"),
-    "lean4": ("Oracle.lean", "specs/Oracle.lean"),
-    "z3": ("equiv_z3.py", "specs/equiv_z3.py"),
-    "oracle": ("diff_adapter.py", "specs/diff_adapter.py"),
+TEMPLATE_FILES: dict[str, tuple[tuple[str, str], ...]] = {
+    "tla": (("spec.tla", "specs/spec.tla"), ("spec.cfg", "specs/spec.cfg")),
+    "quint": (("spec.qnt", "specs/spec.qnt"),),
+    "alloy": (("model.als", "specs/model.als"),),
+    "lean4": (("Oracle.lean", "specs/Oracle.lean"),),
+    "z3": (("equiv_z3.py", "specs/equiv_z3.py"),),
+    "oracle": (("diff_adapter.py", "specs/diff_adapter.py"),),
 }
 
 
@@ -83,6 +84,32 @@ def _apply_planned_write(
     }
 
 
+def _copy_template_group(
+    repo_root: Path,
+    ledger_dir: Path,
+    template_dir: Path,
+    file_pairs: tuple[tuple[str, str], ...],
+    *,
+    force: bool,
+    dry_run: bool,
+) -> list[dict[str, Any]]:
+    group_actions: list[dict[str, Any]] = []
+    for source_name, relative_dest in file_pairs:
+        source_path = template_dir / source_name
+        if not source_path.is_file():
+            continue
+        group_actions.append(
+            _apply_planned_write(
+                repo_root,
+                ledger_dir / relative_dest,
+                content=source_path.read_text(encoding="utf-8"),
+                force=force,
+                dry_run=dry_run,
+            )
+        )
+    return group_actions
+
+
 def _collect_template_writes(
     repo_root: Path,
     ledger_dir: Path,
@@ -94,17 +121,15 @@ def _collect_template_writes(
     template_dir = templates_root()
     actions: list[dict[str, Any]] = []
     for key in requested:
-        if key not in TEMPLATE_FILES:
+        file_pairs = TEMPLATE_FILES.get(key)
+        if not file_pairs:
             continue
-        source_name, relative_dest = TEMPLATE_FILES[key]
-        source_path = template_dir / source_name
-        if not source_path.is_file():
-            continue
-        actions.append(
-            _apply_planned_write(
+        actions.extend(
+            _copy_template_group(
                 repo_root,
-                ledger_dir / relative_dest,
-                content=source_path.read_text(encoding="utf-8"),
+                ledger_dir,
+                template_dir,
+                file_pairs,
                 force=force,
                 dry_run=dry_run,
             )

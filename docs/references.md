@@ -28,7 +28,7 @@ updated_date: '2026-12-20'
 
 | 영역 | 도구 · 사례 | 설계 반영 사항 |
 | :--- | :--- | :--- |
-| **상태 전이 · 동시성** | Leslie Lamport `TLA+` / `Quint`, MongoDB `TLA+` 실행 트레이스 검증 회고(2024~2025) | 거대 멀티스레드 레거시 사후 계측 대신 순수 도메인 코어 분리 후 적용 (`templates/spec.tla`) |
+| **상태 전이 · 동시성** | Leslie Lamport `TLA+` / `Quint`, MongoDB `TLA+` 실행 트레이스 검증 회고(2024~2025) | 거대 멀티스레드 레거시 사후 계측 대신 순수 도메인 코어 분리 후 적용 (`templates/spec.tla` · `templates/spec.cfg` · `templates/spec.qnt`) |
 | **관계형 구조 모델** | Daniel Jackson `Alloy 6` | 엔티티 · 다중성 · 권한 경계 반례 탐색 (`templates/model.als`) |
 | **정리 증명 · 실행 오라클** | `Lean 4`, AWS `Cedar` 검증 주도 개발(2024, *"Lean Into Verified Software Development"*) | `Dafny` 전 코드 부착 증명의 증명 취약성을 피하고 작은 `Lean 4` 오라클 + 대량 차분 테스트 채택 (`templates/Oracle.lean`) |
 | **분기 규칙 동치성** | `Z3` (`Satisfiability Modulo Theories`) | `old_rule(x) != new_rule(x)` `UNSAT` 자동 동치 판정 (`templates/equiv_z3.py`) |

@@ -257,7 +257,7 @@ def _build_parser() -> SanitizingArgumentParser:
         action="append",
         choices=("all",) + tuple(TEMPLATE_FILES.keys()),
         default=[],
-        help="배치할 보편 템플릿(tla|alloy|lean4|z3|oracle|all)",
+        help="배치할 보편 템플릿(tla|quint|alloy|lean4|z3|oracle|all)",
     )
     init_parser.add_argument("--force", action="store_true", help="기존 파일 덮어쓰기 허용")
     _add_common_flags(init_parser)

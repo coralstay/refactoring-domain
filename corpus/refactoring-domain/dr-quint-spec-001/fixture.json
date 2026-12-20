@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "dr-quint-spec-001",
+  "target_tool": "refactoring-domain",
+  "category": "formal_verifier_guard",
+  "description": "refactoring-domain run executes offline Quint state-machine typecheck and invariant simulation",
+  "command": [
+    "{refactoring-domain}",
+    "run",
+    "{fixture_dir}/repo",
+    "--dry-run",
+    "--json"
+  ],
+  "expect_exit": 0,
+  "expect_verdict": "PASS",
+  "expect_json_path": {
+    "summary.verifiers_passed": 1,
+    "summary.verifiers_failed": 0
+  },
+  "timeout_sec": 30
+}

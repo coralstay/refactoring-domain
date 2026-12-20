@@ -13,9 +13,15 @@ fact NoSelfLink {
   no e: Entity | e in e.^links
 }
 
-// Boundary invariant: linked entities share the same owner boundary.
-assert LinksStayWithinOwner {
+// Boundary rule: direct links stay within the same owner boundary.
+// Remove this fact to observe an immediate SAT counterexample on TransitiveLinksStayWithinOwner.
+fact DirectLinksWithinOwner {
   all e1, e2: Entity | e2 in e1.links => e1.owner = e2.owner
 }
 
-check LinksStayWithinOwner for 5
+// Boundary invariant: transitive link chains never cross owner boundaries.
+assert TransitiveLinksStayWithinOwner {
+  all e1, e2: Entity | e2 in e1.^links => e1.owner = e2.owner
+}
+
+check TransitiveLinksStayWithinOwner for 5

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "domain_paths": ["domain"],
+  "req_file": null,
+  "invariants_file": ".refactoring-domain/invariants.md",
+  "require_human_approval": false,
+  "max_impurities": 0,
+  "differential_oracle": null,
+  "verifiers": [
+    {
+      "id": "quint-state-machine",
+      "kind": "tla",
+      "cmd": "python3 check_quint_spec.py",
+      "required": true,
+      "expect_exit": 0,
+      "timeout_sec": 25
+    }
+  ]
+}

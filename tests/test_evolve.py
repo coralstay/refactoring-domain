@@ -38,8 +38,8 @@ class EvolveOuterLoopTests(unittest.TestCase):
             strict=True,
         )
         self.assertEqual(verdict, "PASS")
-        self.assertEqual(summary["fixtures_total"], 6)
-        self.assertEqual(summary["passed"], 6)
+        self.assertEqual(summary["fixtures_total"], 7)
+        self.assertEqual(summary["passed"], 7)
         self.assertEqual(summary["failed"], 0)
         ids = {i["fixture_id"] for i in items}
         self.assertEqual(
@@ -48,6 +48,7 @@ class EvolveOuterLoopTests(unittest.TestCase):
                 "dr-purity-clock-001",
                 "dr-clean-core-001",
                 "dr-corpus-excluded-001",
+                "dr-quint-spec-001",
                 "dr-z3-equiv-001",
                 "rl-srs-valid-001",
                 "mr-scan-stateless-001",

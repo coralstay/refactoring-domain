@@ -1,4 +1,4 @@
----- MODULE DomainStateMachine ----
+---- MODULE spec ----
 (* Universal domain state-transition specification skeleton for TLC / Apalache. *)
 EXTENDS Integers, Sequences
 
@@ -38,7 +38,10 @@ Next == Activate \/ Complete \/ Cancel
 
 Spec == Init /\ [][Next]_<<state, step>>
 
-(* Safety invariant: terminal states never regress back to INIT or ACTIVE. *)
+(* Safety action property: terminal states never regress back to INIT or ACTIVE. *)
+NoRegressAction ==
+    state \in {"DONE", "CANCELLED"} => state' = state
+
 TerminalNoRegress ==
-    [](state \in {"DONE", "CANCELLED"} => state' = state)
+    [][NoRegressAction]_<<state, step>>
 ====

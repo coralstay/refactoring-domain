@@ -41,8 +41,10 @@ updated_date: '2026-12-20'
 | :--- | :--- |
 | [`templates/invariants.md`](../templates/invariants.md) | `req-lint` 추적 연계 도메인 불변식 · 상태 전이 명세 템플릿 |
 | [`templates/spec.tla`](../templates/spec.tla) | `TLA+` 상태 머신 · 안전성 불변식 최소 골격 |
+| [`templates/spec.cfg`](../templates/spec.cfg) | `TLA+ TLC` 모델 검사용 짝 설정 파일(`TypeOK` · `TerminalNoRegress`) |
+| [`templates/spec.qnt`](../templates/spec.qnt) | `Quint` 상태 머신 · 오프라인 시뮬레이션 불변식 최소 골격 |
 | [`templates/model.als`](../templates/model.als) | `Alloy 6` 엔티티 · 관계 · 경계 불변식 최소 골격 |
 | [`templates/Oracle.lean`](../templates/Oracle.lean) | `Lean 4` 불변식 정리 증명 + 줄 단위 `JSON` 오라클 최소 골격 |
-| [`templates/equiv_z3.py`](../templates/equiv_z3.py) | `Z3` `old_rule(x) != new_rule(x)` `UNSAT` 동치성 검사 최소 골격 |
+| [`templates/equiv_z3.py`](../templates/equiv_z3.py) | `Z3` `old_rule(x) != new_rule(x)` `UNSAT` 동치성 검사 최소 골격(`z3-solver` 및 시스템 `z3` 바이너리 자동 폴백) |
 | [`templates/diff_adapter.py`](../templates/diff_adapter.py) | 언어 무관 줄 단위 `JSON` 표준 입출력 차분 어댑터 최소 골격 |
-| [`corpus/`](../corpus/) | `evolve` 3종 도구 교차 회귀 픽스처 6종(`refactoring-domain` 4종 + `Z3` 동치 증명 포함 · `req-lint` 1종 · `refactoring-mechanical` 1종) |
+| [`corpus/`](../corpus/) | `evolve` 3종 도구 교차 회귀 픽스처 7종(`refactoring-domain` 5종 + `Z3`·`Quint` 실도구 증명 포함 · `req-lint` 1종 · `refactoring-mechanical` 1종) |
