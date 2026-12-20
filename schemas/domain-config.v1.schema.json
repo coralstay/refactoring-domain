@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://coralstay.dev/schemas/domain-config.v1.schema.json",
+  "title": "domain-refactor target repository configuration (v1)",
+  "type": "object",
+  "required": ["schema_version", "domain_paths", "require_human_approval", "verifiers"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "domain_paths": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "req_file": { "type": ["string", "null"] },
+    "invariants_file": { "type": "string", "minLength": 1 },
+    "require_human_approval": { "type": "boolean" },
+    "max_impurities": { "type": "integer", "minimum": 0 },
+    "differential_oracle": {
+      "type": ["object", "null"],
+      "properties": {
+        "reference_cmd": { "type": "string", "minLength": 1 },
+        "candidate_cmd": { "type": "string", "minLength": 1 },
+        "generator_cmd": { "type": ["string", "null"] },
+        "input_spec": { "type": ["object", "null"] },
+        "seed": { "type": "integer" },
+        "cases": { "type": "integer", "minimum": 0 },
+        "timeout_sec": { "type": "integer", "minimum": 1 }
+      },
+      "required": ["reference_cmd", "candidate_cmd"]
+    },
+    "verifiers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "cmd"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "kind": {
+            "enum": [
+              "tla",
+              "alloy",
+              "lean4",
+              "z3",
+              "property",
+              "mutation",
+              "req-lint",
+              "arch-fitness",
+              "custom"
+            ]
+          },
+          "cmd": { "type": "string", "minLength": 1 },
+          "required": { "type": "boolean" },
+          "expect_exit": { "type": "integer" },
+          "timeout_sec": { "type": "integer", "minimum": 1 }
+        }
+      }
+    }
+  }
+}

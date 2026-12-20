@@ -1,0 +1,17 @@
+{
+  "include": [
+    "domain-refactor.py",
+    "pyproject.toml",
+    "domain_refactor/**",
+    "tests/**",
+    "docs/**",
+    "README.md"
+  ],
+  "exclude": [
+    "docs/docsync/facts.v1.json",
+    "docs/docsync/evidence.v1.json",
+    "docs/.legacy/**",
+    "templates/**",
+    "corpus/**"
+  ]
+}

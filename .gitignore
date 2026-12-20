@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+htmlcov/
+*.egg-info/
+.DS_Store
+.domain-refactor/last_run.json
+.domain-refactor/tool-fixtures/
+*.bak

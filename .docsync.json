@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "repository": "coralstay/domain-refactor",
+  "project_type": "cli_engine",
+  "mode": "tool",
+  "documents": {
+    "architecture": "docs/GUIDE.md",
+    "cli_contract": "docs/GUIDE.md",
+    "security": "docs/security-boundary.md",
+    "docs_index": "docs/README.md",
+    "verification": "docs/docsync/VERIFICATION.md",
+    "references": "docs/references.md"
+  },
+  "not_applicable": {
+    "cicd": "저장소 내 원격 CI/CD 워크플로 파일 대신 로컬 Python 3.9+ 표준 라이브러리 단위·종단 테스트 · cli-audit · ruff · source-header · docsync 게이트로 검증합니다"
+  },
+  "readme_format": {
+    "files": [
+      "README.md",
+      "docs/GUIDE.md",
+      "docs/README.md",
+      "docs/security-boundary.md",
+      "docs/references.md"
+    ],
+    "check_summary_card": true,
+    "check_sections": true,
+    "forbid_heading_emoji": true,
+    "check_relative_links": true,
+    "check_tables": true
+  },
+  "facts_output": "docs/docsync/facts.v1.json",
+  "evidence_output": "docs/docsync/evidence.v1.json",
+  "verification_doc": "docs/docsync/VERIFICATION.md",
+  "legacy_dir": "docs/.legacy"
+}

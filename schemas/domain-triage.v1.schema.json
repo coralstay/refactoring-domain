@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://coralstay.dev/schemas/domain-triage.v1.schema.json",
+  "title": "domain-refactor counterexample triage record (v1)",
+  "type": "object",
+  "required": ["schema_version", "id", "status", "verifier", "summary"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["open", "code_bug", "spec_gap", "tool_gap"] },
+    "verifier": { "type": "string", "minLength": 1 },
+    "summary": { "type": "string", "minLength": 1 },
+    "seed": { "type": ["integer", "null"] },
+    "input": {},
+    "expected": {},
+    "actual": {},
+    "req_id": { "type": ["string", "null"] },
+    "approver": { "type": ["string", "null"] },
+    "invariants_sha256": { "type": ["string", "null"] },
+    "target_tool": { "type": ["string", "null"] },
+    "fixture_path": { "type": ["string", "null"] },
+    "incident_ref": { "type": ["string", "null"] },
+    "note": { "type": ["string", "null"] }
+  }
+}

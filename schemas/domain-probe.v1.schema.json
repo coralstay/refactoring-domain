@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://coralstay.dev/schemas/domain-probe.v1.schema.json",
+  "title": "domain-refactor probe envelope (v1)",
+  "type": "object",
+  "required": ["schema_version", "tool", "command", "verdict", "summary", "items"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "tool": { "const": "domain-refactor" },
+    "command": { "const": "probe" },
+    "verdict": { "enum": ["PASS", "WARN", "FAIL"] },
+    "summary": {
+      "type": "object",
+      "required": [
+        "repo",
+        "scope",
+        "files_scanned",
+        "impurity_count",
+        "temporal_coupling_pairs",
+        "available_tools"
+      ]
+    },
+    "items": { "type": "array" }
+  }
+}
