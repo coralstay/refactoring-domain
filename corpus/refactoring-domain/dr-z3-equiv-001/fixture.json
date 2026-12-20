@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "id": "dr-z3-equiv-001",
-  "target_tool": "domain-refactor",
+  "target_tool": "refactoring-domain",
   "category": "formal_verifier_guard",
-  "description": "domain-refactor run executes real Z3 SMT-LIB 2 equivalence proof (old != new is unsat)",
+  "description": "refactoring-domain run executes real Z3 SMT-LIB 2 equivalence proof (old != new is unsat)",
   "command": [
-    "{domain-refactor}",
+    "{refactoring-domain}",
     "run",
     "{fixture_dir}/repo",
     "--dry-run",

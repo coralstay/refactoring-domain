@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "id": "dr-corpus-excluded-001",
-  "target_tool": "domain-refactor",
+  "target_tool": "refactoring-domain",
   "category": "false_positive_guard",
   "description": "probe must exclude corpus/ fixture trees when scanning a repository root",
   "command": [
-    "{domain-refactor}",
+    "{refactoring-domain}",
     "probe",
     "{fixture_dir}/repo",
     "--skip-git",

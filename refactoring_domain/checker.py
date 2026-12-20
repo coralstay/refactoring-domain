@@ -1,5 +1,5 @@
 # ---
-# title: domain-refactor-checker
+# title: refactoring-domain-checker
 # description: 반례 주도 루프의 상태 기반 수렴 판정 게이트(CONV-01~CONV-06: open 0건 · 사람 승인 해시 · 고정 시드 통과 · Git 트리 신선도 · 비결정성 순수성 · spec_gap 추적성)
 # authors: [coralstay, ai-antigravity]
 # license: AGPL-3.0-only
@@ -8,18 +8,18 @@
 # updated_date: '2026-12-20'
 # ---
 # [왜] 직선 절차 순서 대신 대상 저장소의 실제 수렴 상태(미분류 반례 0건, 최신 트리 검증 일치, 사람 승인 해시 일치, 순수 도메인 경계 유지)를 결정론적으로 판정한다.
-# [동작] .domain-refactor/ 원장과 현재 저장소 트리 지문·오염 스캔 결과를 대조해 CONV-01~CONV-06 6개 불변식 판정 결과를 반환한다.
+# [동작] .refactoring-domain/ 원장과 현재 저장소 트리 지문·오염 스캔 결과를 대조해 CONV-01~CONV-06 6개 불변식 판정 결과를 반환한다.
 # [확인] tests/test_loop_e2e.py에서 open 반례 차단, 코드 수정 후 stale 차단, invariants.md 변조 시 승인 불일치 차단, 수렴 완료 시 통과(0)를 검증한다.
 # [한계] 최근 run 시점의 외부 검증기 결과를 현재 작업 트리 지문과 대조해 신뢰하므로 외부 호스트 환경 변경 자체는 별도 run 재실행으로 확인한다.
 
-"""State-based convergence gate (CONV-01..CONV-06) for domain-refactor."""
+"""State-based convergence gate (CONV-01..CONV-06) for refactoring-domain."""
 
 from __future__ import annotations
 
 from pathlib import Path
 from typing import Any
 
-from domain_refactor.ledger import (
+from refactoring_domain.ledger import (
     APPROVAL_FILE,
     LAST_RUN_FILE,
     SEEDS_FILE,
@@ -31,8 +31,8 @@ from domain_refactor.ledger import (
     read_jsonl_file,
     resolve_invariants_path,
 )
-from domain_refactor.models import CheckItem
-from domain_refactor.probe import probe_repository
+from refactoring_domain.models import CheckItem
+from refactoring_domain.probe import probe_repository
 
 
 def _check_open_counterexamples(open_items: list[dict[str, Any]]) -> CheckItem:
@@ -43,7 +43,7 @@ def _check_open_counterexamples(open_items: list[dict[str, Any]]) -> CheckItem:
         "CONV-01",
         "FAIL",
         f"미분류(open) 반례가 {len(open_items)}건 남아 있습니다 ({preview_ids}).",
-        "domain-refactor triage resolve <repo> --id <ID> --as code_bug|spec_gap|tool_gap으로 모든 반례를 종결하십시오.",
+        "refactoring-domain triage resolve <repo> --id <ID> --as code_bug|spec_gap|tool_gap으로 모든 반례를 종결하십시오.",
     )
 
 
@@ -59,21 +59,21 @@ def _check_human_approval(
             "CONV-02",
             "FAIL" if required else "WARN",
             f"불변식 명세 파일이 없습니다: {invariants_path.name}",
-            "domain-refactor init <repo> 후 invariants.md를 작성하고 사람 승인을 기록하십시오.",
+            "refactoring-domain init <repo> 후 invariants.md를 작성하고 사람 승인을 기록하십시오.",
         )
     if approval is None:
         return CheckItem(
             "CONV-02",
             "FAIL" if required else "WARN",
             "invariants.md에 대한 사람 승인 기록(approval.json)이 없습니다.",
-            "domain-refactor triage approve-spec <repo> --approver <이름>으로 불변식 승인을 봉인하십시오.",
+            "refactoring-domain triage approve-spec <repo> --approver <이름>으로 불변식 승인을 봉인하십시오.",
         )
     if approval.get("invariants_sha256") != invariants_sha:
         return CheckItem(
             "CONV-02",
             "FAIL",
             "invariants.md 내용이 마지막 사람 승인 시점 이후 변경되어 SHA-256이 불일치합니다.",
-            "변경된 불변식을 사람이 검토한 뒤 domain-refactor triage approve-spec <repo> --approver <이름>으로 재승인하십시오.",
+            "변경된 불변식을 사람이 검토한 뒤 refactoring-domain triage approve-spec <repo> --approver <이름>으로 재승인하십시오.",
         )
     return CheckItem(
         "CONV-02",
@@ -115,7 +115,7 @@ def _check_last_run(
             "CONV-04",
             "FAIL",
             "최근 검증 실행 기록(last_run.json)이 없습니다.",
-            "domain-refactor run <repo>를 실행해 시드·오라클·검증기를 수행하십시오.",
+            "refactoring-domain run <repo>를 실행해 시드·오라클·검증기를 수행하십시오.",
         )
     run_verdict = last_run.get("verdict")
     run_summary = last_run.get("summary", {})
@@ -127,14 +127,14 @@ def _check_last_run(
             "CONV-04",
             "FAIL",
             "최근 run 이후 저장소 파일이 변경되어 검증 결과가 만료(stale)되었습니다.",
-            "현재 코드 상태에서 domain-refactor run <repo>를 다시 실행하십시오.",
+            "현재 코드 상태에서 refactoring-domain run <repo>를 다시 실행하십시오.",
         )
     if run_verdict != "PASS":
         return CheckItem(
             "CONV-04",
             "FAIL",
             f"최근 run 판정이 통과가 아닙니다 (verdict={run_verdict}).",
-            "실패 원인을 수정하고 domain-refactor run <repo> 통과를 확보하십시오.",
+            "실패 원인을 수정하고 refactoring-domain run <repo> 통과를 확보하십시오.",
         )
     return CheckItem(
         "CONV-04",
@@ -149,7 +149,7 @@ def _check_purity(impurity_count: int, max_impurities: int) -> CheckItem:
             "CONV-05",
             "FAIL",
             f"도메인 코어 비결정성 오염이 상한({max_impurities})을 초과했습니다 (현재 {impurity_count}건).",
-            "domain-refactor probe <repo>에서 지적된 시각·난수·입출력·전역 의존을 명령형 셸로 분리하십시오.",
+            "refactoring-domain probe <repo>에서 지적된 시각·난수·입출력·전역 의존을 명령형 셸로 분리하십시오.",
         )
     return CheckItem(
         "CONV-05",

@@ -1,5 +1,5 @@
 # ---
-# title: domain-refactor-triage
+# title: refactoring-domain-triage
 # description: 반례 3갈래 강제 분류(code_bug 시드 승격 · spec_gap 사람 승인 해시 · tool_gap 회귀 픽스처 추출), 사람 명세 승인 및 troubleshooting 사고 편입
 # authors: [coralstay, ai-antigravity]
 # license: AGPL-3.0-only
@@ -23,7 +23,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from domain_refactor.ledger import (
+from refactoring_domain.ledger import (
     APPROVAL_FILE,
     SEEDS_FILE,
     TRIAGE_FILE,
@@ -35,10 +35,10 @@ from domain_refactor.ledger import (
     write_json_file,
     write_jsonl_file,
 )
-from domain_refactor.oracle import make_counterexample_id
-from domain_refactor.runtime import EXIT_FAIL, EXIT_USAGE, CliRuntimeError
+from refactoring_domain.oracle import make_counterexample_id
+from refactoring_domain.runtime import EXIT_FAIL, EXIT_USAGE, CliRuntimeError
 
-VALID_TARGET_TOOLS = frozenset({"req-lint", "mechanical-refactor", "domain-refactor"})
+VALID_TARGET_TOOLS = frozenset({"req-lint", "refactoring-mechanical", "refactoring-domain"})
 _SAFE_SLUG_RE = re.compile(r"[^a-zA-Z0-9._-]+")
 
 
@@ -109,7 +109,7 @@ def approve_invariants(
         raise CliRuntimeError(
             "INVARIANTS_MISSING",
             f"불변식 명세 파일을 찾을 수 없습니다: {invariants_path}",
-            "'domain-refactor init <repo>'로 invariants.md를 생성한 뒤 작성하십시오.",
+            "'refactoring-domain init <repo>'로 invariants.md를 생성한 뒤 작성하십시오.",
             target=str(invariants_path),
             exit_code=EXIT_FAIL,
         )
@@ -136,7 +136,7 @@ def _find_record_by_id(
     raise CliRuntimeError(
         "COUNTEREXAMPLE_NOT_FOUND",
         f"반례 ID를 찾을 수 없습니다: {counterexample_id}",
-        "'domain-refactor triage list <repo>'로 유효한 반례 ID를 확인하십시오.",
+        "'refactoring-domain triage list <repo>'로 유효한 반례 ID를 확인하십시오.",
         target=counterexample_id,
         exit_code=EXIT_USAGE,
     )
@@ -246,7 +246,7 @@ def _resolve_as_tool_gap(
         raise CliRuntimeError(
             "INVALID_TARGET_TOOL",
             f"tool_gap 분류에는 유효한 대상 도구(--target-tool)가 필요합니다: {sorted(VALID_TARGET_TOOLS)}",
-            "--target-tool req-lint|mechanical-refactor|domain-refactor 중 하나를 지정하십시오.",
+            "--target-tool req-lint|refactoring-mechanical|refactoring-domain 중 하나를 지정하십시오.",
             target=str(options.target_tool),
             exit_code=EXIT_USAGE,
         )
@@ -321,10 +321,10 @@ def _build_tool_gap_fixture(
     """Generate a runnable regression fixture manifest for the target workspace tool."""
     if target_tool == "req-lint":
         command = ["{req-lint}", "check", "{fixture_dir}/input/sample.md", "--format", "json"]
-    elif target_tool == "mechanical-refactor":
-        command = ["{mechanical-refactor}", "scan", "{fixture_dir}/input", "--stateless", "--json"]
+    elif target_tool == "refactoring-mechanical":
+        command = ["{refactoring-mechanical}", "scan", "{fixture_dir}/input", "--stateless", "--json"]
     else:
-        command = ["{domain-refactor}", "probe", "{fixture_dir}/input", "--skip-git", "--json"]
+        command = ["{refactoring-domain}", "probe", "{fixture_dir}/input", "--skip-git", "--json"]
     return {
         "schema_version": 1,
         "id": fixture_id,

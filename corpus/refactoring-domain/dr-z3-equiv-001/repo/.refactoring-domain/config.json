@@ -2,7 +2,7 @@
   "schema_version": 1,
   "domain_paths": ["domain"],
   "req_file": null,
-  "invariants_file": ".domain-refactor/invariants.md",
+  "invariants_file": ".refactoring-domain/invariants.md",
   "require_human_approval": false,
   "max_impurities": 0,
   "differential_oracle": null,

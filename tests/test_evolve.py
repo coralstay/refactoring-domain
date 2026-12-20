@@ -1,5 +1,5 @@
 # ---
-# title: domain-refactor-test-evolve
+# title: refactoring-domain-test-evolve
 # description: 외부 루프 도구 진화 검증 테스트(기본 코퍼스 통과 · tool_gap 픽스처 추출 · 기준선 대비 improvement/regression 판정)
 # authors: [coralstay, ai-antigravity]
 # license: AGPL-3.0-only
@@ -10,7 +10,7 @@
 # [왜] 실전 실행에서 추출된 tool_gap 회귀 픽스처가 evolve 코퍼스 게이트에서 실제로 실행되고 기준선 대비 회귀(regression)와 개선(improvement)을 정확히 판정하는지 검증한다.
 # [동작] 저장소 기본 corpus/ 실행, triage resolve --as tool_gap의 픽스처 생성, 기준선 파일과 대조한 improvement 및 regression 시나리오를 단언한다.
 # [확인] python3 -B -m unittest tests/test_evolve.py -v 및 /usr/bin/python3 -B -m unittest tests/test_evolve.py -v 통과로 검증한다.
-# [한계] req-lint·mechanical-refactor 픽스처의 실제 실행은 호스트 설치 여부에 따르며 본 테스트는 domain-refactor 자체와 결정론적 python 픽스처로 검증한다.
+# [한계] req-lint·refactoring-mechanical 픽스처의 실제 실행은 호스트 설치 여부에 따르며 본 테스트는 refactoring-domain 자체와 결정론적 python 픽스처로 검증한다.
 
 """Tests for the outer-loop cross-tool regression corpus runner (`evolve`)."""
 
@@ -21,13 +21,13 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from domain_refactor.evolve import run_evolve_corpus
-from domain_refactor.ledger import TRIAGE_FILE, ledger_dir_for, write_json_file, write_jsonl_file
-from domain_refactor.scaffolder import init_repository
-from domain_refactor.triage import ResolveOptions, resolve_counterexample
+from refactoring_domain.evolve import run_evolve_corpus
+from refactoring_domain.ledger import TRIAGE_FILE, ledger_dir_for, write_json_file, write_jsonl_file
+from refactoring_domain.scaffolder import init_repository
+from refactoring_domain.triage import ResolveOptions, resolve_counterexample
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
-_ENTRYPOINT = _REPO_ROOT / "domain-refactor.py"
+_ENTRYPOINT = _REPO_ROOT / "refactoring-domain.py"
 
 
 class EvolveOuterLoopTests(unittest.TestCase):
@@ -81,7 +81,7 @@ class EvolveOuterLoopTests(unittest.TestCase):
                 ResolveOptions(
                     counterexample_id="ce-deadbeef0001",
                     disposition="tool_gap",
-                    target_tool="domain-refactor",
+                    target_tool="refactoring-domain",
                     out_dir=str(corpus_out),
                     note="reproduce false negative",
                 ),

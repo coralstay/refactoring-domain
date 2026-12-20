@@ -1,5 +1,5 @@
 -- Universal Lean 4 invariant proof + JSON Lines differential oracle skeleton.
--- Compile with `lake build` and wire binary as `reference_cmd` in .domain-refactor/config.json.
+-- Compile with `lake build` and wire binary as `reference_cmd` in .refactoring-domain/config.json.
 
 namespace DomainOracle
 

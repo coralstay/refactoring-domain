@@ -1,6 +1,6 @@
 # ---
-# title: domain-refactor-ledger
-# description: 대상 저장소 .domain-refactor/ 영구 원장(config.json · invariants.md 해시 · seeds.jsonl · triage.jsonl · approval.json · last_run.json) 및 Git 작업 트리 지문 관리
+# title: refactoring-domain-ledger
+# description: 대상 저장소 .refactoring-domain/ 영구 원장(config.json · invariants.md 해시 · seeds.jsonl · triage.jsonl · approval.json · last_run.json) 및 Git 작업 트리 지문 관리
 # authors: [coralstay, ai-antigravity]
 # license: AGPL-3.0-only
 # status: draft
@@ -12,7 +12,7 @@
 # [확인] tests/test_loop_e2e.py에서 시드 중복 방지, 승인 해시 불일치 탐지, 코드 변경 후 트리 지문 변화 탐지를 검증한다.
 # [한계] 동시 다중 프로세스 쓰기 잠금은 제공하지 않으므로 동일 저장소에서 run/triage를 병렬 실행하지 않아야 한다.
 
-"""Persistent .domain-refactor ledger storage and repository tree fingerprinting."""
+"""Persistent .refactoring-domain ledger storage and repository tree fingerprinting."""
 
 from __future__ import annotations
 
@@ -23,9 +23,9 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
-from domain_refactor.runtime import EXIT_FAIL, EXIT_USAGE, CliRuntimeError, sha256_bytes
+from refactoring_domain.runtime import EXIT_FAIL, EXIT_USAGE, CliRuntimeError, sha256_bytes
 
-LEDGER_DIR_NAME = ".domain-refactor"
+LEDGER_DIR_NAME = ".refactoring-domain"
 CONFIG_FILE = "config.json"
 INVARIANTS_FILE = "invariants.md"
 SEEDS_FILE = "seeds.jsonl"
@@ -36,8 +36,8 @@ LAST_RUN_FILE = "last_run.json"
 EXCLUDED_DIRS = frozenset(
     {
         ".git",
-        ".domain-refactor",
-        ".mechanical-refactor",
+        ".refactoring-domain",
+        ".refactoring-mechanical",
         ".hypothesis",
         ".pytest_cache",
         ".ruff_cache",
@@ -89,7 +89,7 @@ def resolve_repo_root(repo_arg: str) -> Path:
 
 
 def ledger_dir_for(repo_root: Path, custom_dir: str | None = None) -> Path:
-    """Return the .domain-refactor directory path for a target repository."""
+    """Return the .refactoring-domain directory path for a target repository."""
     if custom_dir:
         return Path(custom_dir).expanduser().resolve()
     return repo_root / LEDGER_DIR_NAME
@@ -110,7 +110,7 @@ def read_json_file(path: Path, *, required: bool = False) -> dict[str, Any] | No
             raise CliRuntimeError(
                 "LEDGER_FILE_MISSING",
                 f"필수 원장 파일이 없습니다: {path.name}",
-                "먼저 'domain-refactor init <repo>'를 실행해 초기 원장을 생성하십시오.",
+                "먼저 'refactoring-domain init <repo>'를 실행해 초기 원장을 생성하십시오.",
                 target=str(path),
                 exit_code=EXIT_FAIL,
             )

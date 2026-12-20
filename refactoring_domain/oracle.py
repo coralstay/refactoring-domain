@@ -1,5 +1,5 @@
 # ---
-# title: domain-refactor-oracle
+# title: refactoring-domain-oracle
 # description: 100% 시드 재현 줄 단위 JSON 차분 오라클 러너, 고정 시드 선행 재실행, 보편 외부 검증기(TLA+·Alloy·Lean 4·Z3·속성/변이/경계) 실행기 및 반례 자동 기록
 # authors: [coralstay, ai-antigravity]
 # license: AGPL-3.0-only
@@ -25,7 +25,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from domain_refactor.ledger import (
+from refactoring_domain.ledger import (
     LAST_RUN_FILE,
     SEEDS_FILE,
     TRIAGE_FILE,
@@ -35,8 +35,8 @@ from domain_refactor.ledger import (
     write_json_file,
     write_jsonl_file,
 )
-from domain_refactor.models import VerifierResult
-from domain_refactor.runtime import EXIT_FAIL, CliRuntimeError, canonical_json, sha256_text
+from refactoring_domain.models import VerifierResult
+from refactoring_domain.runtime import EXIT_FAIL, CliRuntimeError, canonical_json, sha256_text
 
 DEFAULT_ORACLE_TIMEOUT = 30
 DEFAULT_VERIFIER_TIMEOUT = 60

@@ -1,5 +1,5 @@
 # ---
-# title: domain-refactor-probe
+# title: refactoring-domain-probe
 # description: 도메인 코어 비결정성 5요소 정적 스캐너(Python AST · 다언어 패턴), Git 시간적 결합도 분석기, 호스트 보편 검증 도구 탐지기
 # authors: [coralstay, ai-antigravity]
 # license: AGPL-3.0-only
@@ -26,8 +26,8 @@ from collections import Counter
 from itertools import combinations
 from pathlib import Path
 
-from domain_refactor.ledger import EXCLUDED_DIRS, is_quarantined_path, load_config
-from domain_refactor.models import CouplingPair, ImpurityFinding, ProbeReport, ToolAvailability
+from refactoring_domain.ledger import EXCLUDED_DIRS, is_quarantined_path, load_config
+from refactoring_domain.models import CouplingPair, ImpurityFinding, ProbeReport, ToolAvailability
 
 _TEST_DIR_NAMES = frozenset({"tests", "test", "__tests__", "spec", "specs", "fixtures", "corpus"})
 _DOMAIN_HINT_NAMES = frozenset({"domain", "core", "model", "models", "policies", "rules"})
@@ -111,7 +111,7 @@ _MULTILANG_RULES: tuple[tuple[str, str, re.Pattern[str], str], ...] = (
 
 _HOST_TOOLS: tuple[tuple[str, str, tuple[str, ...], tuple[str, ...]], ...] = (
     ("req-lint", "workspace", ("req-lint",), ()),
-    ("mechanical-refactor", "workspace", ("mechanical-refactor",), ()),
+    ("refactoring-mechanical", "workspace", ("refactoring-mechanical",), ()),
     ("troubleshooting", "workspace", ("troubleshooting",), ()),
     ("cli-audit", "workspace", ("cli-audit",), ()),
     ("docsync", "workspace", ("docsync",), ()),

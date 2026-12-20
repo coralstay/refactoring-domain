@@ -1,5 +1,5 @@
 # ---
-# title: domain-refactor-test-checker-hardening
+# title: refactoring-domain-test-checker-hardening
 # description: checker.py CONV-01~CONV-06 경계·경고·누락·오염 상한 변이 살해 강화 테스트 스위트
 # authors: [coralstay, ai-antigravity]
 # license: AGPL-3.0-only
@@ -9,7 +9,7 @@
 # ---
 # [왜] checker.py의 기준선 변이 테스트(66.18%)에서 생존·미커버된 CONV-01~CONV-06 경계 분기를 결정론적 단위 테스트로 전수 봉쇄한다.
 # [동작] 미분류 반례 6건 미리보기 상한, invariants.md 부재·비엄격 WARN 전환, 미고정 code_bug 차단, last_run 부재, 오염 상한(strict vs non-strict), 깨진 spec_gap 추적성을 단언한다.
-# [확인] mut-audit.py domain_refactor/checker.py --test-cmd "-m unittest tests/test_loop_e2e.py tests/test_checker_hardening.py" --min-score 90 통과로 확인한다.
+# [확인] mut-audit.py refactoring_domain/checker.py --test-cmd "-m unittest tests/test_loop_e2e.py tests/test_checker_hardening.py" --min-score 90 통과로 확인한다.
 # [한계] checker.py 상태 판정 경계에 집중하며 외부 오라클 실행 경로는 test_loop_e2e.py에서 검증한다.
 
 """Hardening unit tests targeting all CONV-01..CONV-06 boundary branches in checker.py."""
@@ -20,8 +20,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from domain_refactor.checker import check_convergence
-from domain_refactor.ledger import (
+from refactoring_domain.checker import check_convergence
+from refactoring_domain.ledger import (
     CONFIG_FILE,
     INVARIANTS_FILE,
     LAST_RUN_FILE,
@@ -32,8 +32,8 @@ from domain_refactor.ledger import (
     write_json_file,
     write_jsonl_file,
 )
-from domain_refactor.scaffolder import init_repository
-from domain_refactor.triage import approve_invariants
+from refactoring_domain.scaffolder import init_repository
+from refactoring_domain.triage import approve_invariants
 
 
 class CheckerHardeningTests(unittest.TestCase):
@@ -46,7 +46,7 @@ class CheckerHardeningTests(unittest.TestCase):
             "schema_version": 1,
             "domain_paths": ["domain"],
             "req_file": None,
-            "invariants_file": ".domain-refactor/invariants.md",
+            "invariants_file": ".refactoring-domain/invariants.md",
             "require_human_approval": require_approval,
             "differential_oracle": None,
             "verifiers": [],

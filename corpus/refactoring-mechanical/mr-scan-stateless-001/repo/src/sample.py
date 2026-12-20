@@ -1,4 +1,4 @@
-"""Clean sample module for mechanical-refactor cross-tool corpus fixture."""
+"""Clean sample module for refactoring-mechanical cross-tool corpus fixture."""
 
 
 def normalize_amount(amount: int) -> int:

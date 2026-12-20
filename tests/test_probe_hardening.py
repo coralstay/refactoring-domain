@@ -1,5 +1,5 @@
 # ---
-# title: domain-refactor-test-probe-hardening
+# title: refactoring-domain-test-probe-hardening
 # description: probe.py 파일 필터링 · 도메인 경로 자동 탐색 · Python AST 개별 규칙 · Git 결합도 경계 · 호스트 도구 탐지 변이 살해 강화 테스트
 # authors: [coralstay, ai-antigravity]
 # license: AGPL-3.0-only
@@ -9,7 +9,7 @@
 # ---
 # [왜] probe.py 기준선 변이 테스트(53.47%)에서 생존·미커버된 파일 필터링, 도메인 자동 감지, AST 개별 임포트/호출 분기, Git 공변경 경계값을 결정론적 테스트로 보강한다.
 # [동작] 단일 파일 경로, test_/_test.py 제외, 자동 도메인 디렉터리 탐색, depth 상한, from-import/직접 호출/경로 메서드, 결합도 최소 비율·벌크 커밋 필터, skip_git=False 실행을 검증한다.
-# [확인] mut-audit.py domain_refactor/probe.py --test-cmd "-m unittest tests/test_probe.py tests/test_probe_hardening.py" 통과로 확인한다.
+# [확인] mut-audit.py refactoring_domain/probe.py --test-cmd "-m unittest tests/test_probe.py tests/test_probe_hardening.py" 통과로 확인한다.
 # [한계] 호스트 설치 경로 탐색은 현재 실행 환경의 실재 도구 구조에 대해 계약 형식을 검증한다.
 
 """Hardening unit tests targeting surviving mutants in probe.py."""
@@ -22,8 +22,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from domain_refactor.ledger import ledger_dir_for
-from domain_refactor.probe import (
+from refactoring_domain.ledger import ledger_dir_for
+from refactoring_domain.probe import (
     _compute_coupling_pairs,
     _iter_source_files,
     _locate_host_tool,

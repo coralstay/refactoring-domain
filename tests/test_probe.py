@@ -1,5 +1,5 @@
 # ---
-# title: domain-refactor-test-probe
+# title: refactoring-domain-test-probe
 # description: 도메인 코어 비결정성 5요소 정적 스캔(Python AST · 다언어), Git 시간적 결합도, *.bak 및 심볼릭 링크 격리 검증 테스트
 # authors: [coralstay, ai-antigravity]
 # license: AGPL-3.0-only
@@ -12,7 +12,7 @@
 # [확인] python3 -B -m unittest tests/test_probe.py -v 및 /usr/bin/python3 -B -m unittest tests/test_probe.py -v 통과로 검증한다.
 # [한계] 호스트별 외부 정형 검증기 설치 여부는 환경에 따라 달라지므로 호스트 도구 목록 구조 존재 여부만 확인한다.
 
-"""Unit tests for domain-refactor probe (non-determinism, temporal coupling, quarantine)."""
+"""Unit tests for refactoring-domain probe (non-determinism, temporal coupling, quarantine)."""
 
 from __future__ import annotations
 
@@ -22,8 +22,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from domain_refactor.ledger import ledger_dir_for
-from domain_refactor.probe import (
+from refactoring_domain.ledger import ledger_dir_for
+from refactoring_domain.probe import (
     analyze_temporal_coupling,
     probe_repository,
     scan_multilang_impurities,

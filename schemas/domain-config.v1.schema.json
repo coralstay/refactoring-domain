@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://coralstay.dev/schemas/domain-config.v1.schema.json",
-  "title": "domain-refactor target repository configuration (v1)",
+  "title": "refactoring-domain target repository configuration (v1)",
   "type": "object",
   "required": ["schema_version", "domain_paths", "require_human_approval", "verifiers"],
   "properties": {

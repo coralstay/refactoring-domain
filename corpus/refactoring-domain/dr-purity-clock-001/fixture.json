@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "id": "dr-purity-clock-001",
-  "target_tool": "domain-refactor",
+  "target_tool": "refactoring-domain",
   "category": "false_negative_guard",
   "description": "probe must detect datetime.now() wall-clock impurity inside domain core",
   "command": [
-    "{domain-refactor}",
+    "{refactoring-domain}",
     "probe",
     "{fixture_dir}/repo",
     "--domain-path",

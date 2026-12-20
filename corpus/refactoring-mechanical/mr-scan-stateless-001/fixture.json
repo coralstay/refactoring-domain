@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "id": "mr-scan-stateless-001",
-  "target_tool": "mechanical-refactor",
+  "target_tool": "refactoring-mechanical",
   "category": "cross_tool_contract",
-  "description": "mechanical-refactor scan --stateless scans a clean Python fixture repo deterministically",
+  "description": "refactoring-mechanical scan --stateless scans a clean Python fixture repo deterministically",
   "command": [
-    "{mechanical-refactor}",
+    "{refactoring-mechanical}",
     "scan",
     "{fixture_dir}/repo",
     "--stateless",

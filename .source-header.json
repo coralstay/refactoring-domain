@@ -1,8 +1,8 @@
 {
   "include": [
-    "domain-refactor.py",
+    "refactoring-domain.py",
     "pyproject.toml",
-    "domain_refactor/**",
+    "refactoring_domain/**",
     "tests/**",
     "docs/**",
     "README.md"

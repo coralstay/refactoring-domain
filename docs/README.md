@@ -1,6 +1,6 @@
 ---
-title: domain-refactor-docs-index
-description: domain-refactor 저장소의 문서 · JSON 스키마 · 업종 중립 보편 템플릿 · 외부 루프 코퍼스 전체 색인
+title: refactoring-domain-docs-index
+description: refactoring-domain 저장소의 문서 · JSON 스키마 · 업종 중립 보편 템플릿 · 외부 루프 코퍼스 전체 색인
 authors: [coralstay, ai-antigravity]
 license: AGPL-3.0-only
 status: draft
@@ -8,7 +8,7 @@ created_date: '2026-12-20'
 updated_date: '2026-12-20'
 ---
 
-# domain-refactor 전체 문서 색인
+# refactoring-domain 전체 문서 색인
 
 <!-- [왜] 저장소 내 설계 문서, 보안 경계, 도메인 계약 스키마, 보편 템플릿, 외부 루프 코퍼스 및 기계 실측 리포트를 단일 색인에서 추적하기 위해 작성한다. -->
 <!-- [동작] 각 문서와 스키마·템플릿·코퍼스 자산의 상대 경로와 역할을 표로 정리한다. -->
@@ -29,7 +29,7 @@ updated_date: '2026-12-20'
 
 | 스키마 | 용도 |
 | :--- | :--- |
-| [`domain-config.v1.schema.json`](../schemas/domain-config.v1.schema.json) | 대상 저장소 `.domain-refactor/config.json` 계약 |
+| [`domain-config.v1.schema.json`](../schemas/domain-config.v1.schema.json) | 대상 저장소 `.refactoring-domain/config.json` 계약 |
 | [`domain-probe.v1.schema.json`](../schemas/domain-probe.v1.schema.json) | `probe` 명령 6키 `JSON` 봉투 계약 |
 | [`domain-run.v1.schema.json`](../schemas/domain-run.v1.schema.json) | `run` 명령 6키 `JSON` 봉투 계약 |
 | [`domain-triage.v1.schema.json`](../schemas/domain-triage.v1.schema.json) | `triage.jsonl` 반례 분류 레코드 계약 |
@@ -45,4 +45,4 @@ updated_date: '2026-12-20'
 | [`templates/Oracle.lean`](../templates/Oracle.lean) | `Lean 4` 불변식 정리 증명 + 줄 단위 `JSON` 오라클 최소 골격 |
 | [`templates/equiv_z3.py`](../templates/equiv_z3.py) | `Z3` `old_rule(x) != new_rule(x)` `UNSAT` 동치성 검사 최소 골격 |
 | [`templates/diff_adapter.py`](../templates/diff_adapter.py) | 언어 무관 줄 단위 `JSON` 표준 입출력 차분 어댑터 최소 골격 |
-| [`corpus/`](../corpus/) | `evolve` 3종 도구 교차 회귀 픽스처 6종(`domain-refactor` 4종 + `Z3` 동치 증명 포함 · `req-lint` 1종 · `mechanical-refactor` 1종) |
+| [`corpus/`](../corpus/) | `evolve` 3종 도구 교차 회귀 픽스처 6종(`refactoring-domain` 4종 + `Z3` 동치 증명 포함 · `req-lint` 1종 · `refactoring-mechanical` 1종) |

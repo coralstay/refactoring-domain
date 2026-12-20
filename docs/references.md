@@ -1,6 +1,6 @@
 ---
-title: domain-refactor-references
-description: domain-refactor 설계 근거 문헌 · 실무 도입 사례 · 연계 워크스페이스 정본 색인
+title: refactoring-domain-references
+description: refactoring-domain 설계 근거 문헌 · 실무 도입 사례 · 연계 워크스페이스 정본 색인
 authors: [coralstay, ai-antigravity]
 license: AGPL-3.0-only
 status: draft
@@ -8,7 +8,7 @@ created_date: '2026-12-20'
 updated_date: '2026-12-20'
 ---
 
-# 참고 정본 및 설계 근거 (`domain-refactor`)
+# 참고 정본 및 설계 근거 (`refactoring-domain`)
 
 <!-- [왜] 반례 주도 이중 진화 루프와 보편 도구 채택·제외 판단의 외부 문헌 및 워크스페이스 정본 출처를 단일 문서에 고정한다. -->
 <!-- [동작] 연계 워크스페이스 도구 4종, 보편 정형·실행 검증 도구 정본, 실무 도입 사례와 시행착오 근거를 표로 정리한다. -->
@@ -20,8 +20,8 @@ updated_date: '2026-12-20'
 | 도구 | 역할 분담 | 연계 지점 |
 | :--- | :--- | :--- |
 | `req-lint` (`dev-tools/requirements-engineering`) | 요구사항 모호어 제거, 도메인 가정 정형화, 양방향 추적성 검사 | `invariants.md` 요구사항 식별자 및 `config.json` `verifiers` |
-| `mechanical-refactor` (`dev-tools/mechanical-refactor`) | 행위 100% 보존 구조 정리, `PostgreSQL` 락 안전 3-릴리스 이관 | 1차 구조 정리 선행 및 `seeds.jsonl` 회귀 안전망 강화 |
-| `engineering-baselines` (`arch-fitness.py`, `mut-audit.py`, `cli-audit`, `cli-matrix`) | `CLI-01`~`CLI-09` 계약 감사, 계층 적합성(`FF-01`~`08`), 추상 구문 트리 변이 테스트 | `domain-refactor` 자체 검증 및 `evolve` 출력 규격 |
+| `refactoring-mechanical` (`dev-tools/refactoring-mechanical`) | 행위 100% 보존 구조 정리, `PostgreSQL` 락 안전 3-릴리스 이관 | 1차 구조 정리 선행 및 `seeds.jsonl` 회귀 안전망 강화 |
+| `engineering-baselines` (`arch-fitness.py`, `mut-audit.py`, `cli-audit`, `cli-matrix`) | `CLI-01`~`CLI-09` 계약 감사, 계층 적합성(`FF-01`~`08`), 추상 구문 트리 변이 테스트 | `refactoring-domain` 자체 검증 및 `evolve` 출력 규격 |
 | `troubleshooting` (`~/githubs/troubleshooting`) | 실무 장애 근본 원인 분석 및 재현 스크립트 기록 | `triage import-incident`를 통한 사고 시드 · 반례 편입 |
 
 ## 2. 보편 정형 · 실행 검증 도구 및 실무 근거

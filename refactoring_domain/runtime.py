@@ -1,5 +1,5 @@
 # ---
-# title: domain-refactor-runtime
+# title: refactoring-domain-runtime
 # description: CLI-01~CLI-09 및 AE-01~AE-09 준수 무의존성 런타임(NO_COLOR · ECMA-48 살균 · 6키 JSON 봉투 · NDJSON · SIGPIPE 141)
 # authors: [coralstay, ai-antigravity]
 # license: AGPL-3.0-only
@@ -9,7 +9,7 @@
 # ---
 # [왜] 모든 명령줄 인터페이스 출력이 NO_COLOR, ECMA-48 제어문자 살균, 표준 6키 JSON 봉투, 줄 단위 NDJSON 스트리밍, 2 MiB stdin 상한, SIGPIPE 종료 코드 141 계약을 일관되게 지키도록 단일 런타임 모듈로 분리한다.
 # [동작] 입력: 명령줄 인자·표준 입력 스트림·도메인 페이로드·오류 객체 → 처리: 제어문자 살균, JSON/NDJSON 직렬화, 닫힌 파이프 및 시그널 처리 → 출력: 정제된 stdout/stderr 및 표준 종료 코드.
-# [확인] tests/test_cli_contract.py 및 cli-audit ./domain-refactor.py --help-contract --broken-pipe --strict 실행으로 CLI-01~CLI-09 전수 통과를 검증한다.
+# [확인] tests/test_cli_contract.py 및 cli-audit ./refactoring-domain.py --help-contract --broken-pipe --strict 실행으로 CLI-01~CLI-09 전수 통과를 검증한다.
 # [한계] POSIX 환경의 SIGPIPE/SIGINT 신호 규약을 기준으로 하며, 비-POSIX 환경에서는 BrokenPipeError 예외 처리로 폴백한다.
 
 """Zero-dependency CLI runtime helpers compliant with CLI-01..CLI-09 and AE-01..AE-09."""
@@ -26,7 +26,7 @@ import sys
 from collections.abc import Iterable, Mapping
 from typing import Any, NoReturn
 
-from domain_refactor import TOOL_NAME
+from refactoring_domain import TOOL_NAME
 
 MAX_STDIN_BYTES = 2 * 1024 * 1024
 EXIT_OK = 0

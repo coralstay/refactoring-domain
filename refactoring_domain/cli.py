@@ -1,5 +1,5 @@
 # ---
-# title: domain-refactor-cli
+# title: refactoring-domain-cli
 # description: CLI-01~CLI-09 및 AE-01~AE-09 준수 반례 주도 이중 진화 루프 도메인 리팩토링 명령줄 인터페이스 라우터
 # authors: [coralstay, ai-antigravity]
 # license: AGPL-3.0-only
@@ -9,10 +9,10 @@
 # ---
 # [왜] 사람·파이프·코딩 에이전트·지속적 통합 환경이 표준 6절 도움말, 6키 JSON 봉투, NDJSON 스트리밍으로 init·probe·run·triage·check·evolve 6개 루프 명령을 일관되게 실행할 수 있어야 한다.
 # [동작] 명령줄 인자와 선택적 표준 입력(--from-stdin)을 파싱해 6개 서브커맨드로 라우팅하고, 평문 요약·RFC 8259 JSON 봉투·NDJSON 레코드와 결정론적 종료 코드를 반환한다.
-# [확인] tests/test_cli_contract.py 및 cli-audit ./domain-refactor.py --help-contract --broken-pipe --strict 통과로 검증한다.
-# [한계] 대상 저장소 소스 코드를 직접 수정하지 않으며 .domain-refactor/ 원장 갱신과 판정·픽스처 추출까지만 담당한다.
+# [확인] tests/test_cli_contract.py 및 cli-audit ./refactoring-domain.py --help-contract --broken-pipe --strict 통과로 검증한다.
+# [한계] 대상 저장소 소스 코드를 직접 수정하지 않으며 .refactoring-domain/ 원장 갱신과 판정·픽스처 추출까지만 담당한다.
 
-"""Command-line interface router for domain-refactor compliant with CLI-01..CLI-09."""
+"""Command-line interface router for refactoring-domain compliant with CLI-01..CLI-09."""
 
 from __future__ import annotations
 
@@ -21,13 +21,13 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
-from domain_refactor import TOOL_NAME, __version__
-from domain_refactor.checker import check_convergence
-from domain_refactor.evolve import run_evolve_corpus
-from domain_refactor.ledger import ledger_dir_for, resolve_repo_root
-from domain_refactor.oracle import run_verification_loop
-from domain_refactor.probe import probe_repository
-from domain_refactor.runtime import (
+from refactoring_domain import TOOL_NAME, __version__
+from refactoring_domain.checker import check_convergence
+from refactoring_domain.evolve import run_evolve_corpus
+from refactoring_domain.ledger import ledger_dir_for, resolve_repo_root
+from refactoring_domain.oracle import run_verification_loop
+from refactoring_domain.probe import probe_repository
+from refactoring_domain.runtime import (
     EXIT_FAIL,
     EXIT_OK,
     EXIT_SIGINT,
@@ -43,8 +43,8 @@ from domain_refactor.runtime import (
     write_error,
     write_json_envelope,
 )
-from domain_refactor.scaffolder import TEMPLATE_FILES, init_repository
-from domain_refactor.triage import (
+from refactoring_domain.scaffolder import TEMPLATE_FILES, init_repository
+from refactoring_domain.triage import (
     VALID_TARGET_TOOLS,
     IncidentImportOptions,
     ResolveOptions,
@@ -69,7 +69,7 @@ Examples:
   {TOOL_NAME} evolve /path/to/corpus --json
 
 Commands:
-  init      대상 저장소에 .domain-refactor/ 영구 원장과 업종 중립 보편 템플릿 배치
+  init      대상 저장소에 .refactoring-domain/ 영구 원장과 업종 중립 보편 템플릿 배치
   probe     Git 시간적 결합도, 도메인 코어 비결정성 5요소 오염, 호스트 보편 도구 가용성 진단
   run       고정 시드 선행 재실행, 줄 단위 JSON 차분 오라클 및 보편 검증기 실행·반례 기록
   triage    open 반례 3갈래 분류(code_bug·spec_gap·tool_gap), 사람 불변식 승인, 사고 편입
@@ -82,7 +82,7 @@ Options:
   --format text|json|ndjson  출력 형식 지정 (기본값: text)
   --json                     RFC 8259 JSON 파이프 봉투 출력 (--format json 단축)
   --from-stdin               표준 입력(저장소 경로 1줄)에서 대상 경로 수신
-  --ledger-dir DIR           .domain-refactor 원장 디렉터리 직접 지정
+  --ledger-dir DIR           .refactoring-domain 원장 디렉터리 직접 지정
   --dry-run                  파일시스템 기록 없이 미리보기 실행
   --strict                   경고·미설치 필수 검증기·비결정성 오염을 실패(종료 코드 1)로 승격
 
@@ -103,7 +103,7 @@ def _add_common_flags(parser: SanitizingArgumentParser) -> None:
         help="출력 형식 지정",
     )
     parser.add_argument("--json", action="store_true", help="JSON 봉투 출력 단축 옵션")
-    parser.add_argument("--ledger-dir", default=None, help=".domain-refactor 원장 디렉터리 직접 지정")
+    parser.add_argument("--ledger-dir", default=None, help=".refactoring-domain 원장 디렉터리 직접 지정")
     parser.add_argument("--dry-run", action="store_true", help="파일 기록 없이 미리보기 실행")
     parser.add_argument("--strict", action="store_true", help="엄격 판정 모드")
 
@@ -425,7 +425,7 @@ def _dispatch_command(args: Any, output_format: str) -> int:
     if args.command == "triage":
         return _dispatch_triage(args, output_format)
     if args.command == "evolve":
-        entry = Path(__file__).resolve().parent.parent / "domain-refactor.py"
+        entry = Path(__file__).resolve().parent.parent / "refactoring-domain.py"
         verdict, summary, items = run_evolve_corpus(
             args.corpus, entry, tool_filter=args.tool_filter, baseline_path=args.baseline, strict=args.strict
         )

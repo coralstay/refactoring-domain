@@ -1,14 +1,14 @@
 # Domain Invariants and State Transitions
 
 > 본 문서는 대상 저장소의 도메인 불변식과 상태 전이 계약 정본이다.
-> 변경 후에는 반드시 사람이 내용을 검토하고 `domain-refactor triage approve-spec <repo> --approver <이름>`으로 SHA-256 승인을 갱신한다.
+> 변경 후에는 반드시 사람이 내용을 검토하고 `refactoring-domain triage approve-spec <repo> --approver <이름>`으로 SHA-256 승인을 갱신한다.
 
 ## 1. 도메인 가정 및 불변식 (`req-lint` 추적 연계)
 
 | ID | 유형 | 요구사항 · 불변식 명세 | 검증 수단 (`TLA+` / `Alloy` / `Lean 4` / `Z3` / `Seed`) |
 | :--- | :--- | :--- | :--- |
 | `INV-001` | `Invariant` | 상태 전이는 허용된 전이 표 밖의 상태로 이동하지 않아야 한다 (`Safety`). | `TLA+`, 시드 속성 테스트 |
-| `INV-002` | `Invariant` | 동일 입력과 동일 시드·가상 시각에 대해 순수 도메인 코어는 항상 동일한 결과를 반환해야 한다. | `domain-refactor probe`, 줄 단위 `JSON` 차분 오라클 |
+| `INV-002` | `Invariant` | 동일 입력과 동일 시드·가상 시각에 대해 순수 도메인 코어는 항상 동일한 결과를 반환해야 한다. | `refactoring-domain probe`, 줄 단위 `JSON` 차분 오라클 |
 | `INV-003` | `Equivalence` | 리팩토링 전후 분기 규칙은 의도적 사양 변경 항목(`spec_gap`)을 제외하고 모든 유효 입력에서 동치여야 한다. | `Z3` (`old != new` `UNSAT`), 차분 오라클 |
 
 ## 2. 상태 전이 허용 표

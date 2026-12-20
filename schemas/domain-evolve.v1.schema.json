@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://coralstay.dev/schemas/domain-evolve.v1.schema.json",
-  "title": "domain-refactor outer-loop evolve corpus envelope (v1)",
+  "title": "refactoring-domain outer-loop evolve corpus envelope (v1)",
   "type": "object",
   "required": ["schema_version", "tool", "command", "verdict", "summary", "items"],
   "properties": {
     "schema_version": { "const": 1 },
-    "tool": { "const": "domain-refactor" },
+    "tool": { "const": "refactoring-domain" },
     "command": { "const": "evolve" },
     "verdict": { "enum": ["PASS", "WARN", "FAIL"] },
     "summary": {

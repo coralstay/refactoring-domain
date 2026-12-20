@@ -1,5 +1,5 @@
 # ---
-# title: domain-refactor-models
+# title: refactoring-domain-models
 # description: 반례 주도 이중 진화 루프의 불변 도메인 모델(오염 탐지 · 시간적 결합도 · 반례 · 시드 · 판정 리포트)
 # authors: [coralstay, ai-antigravity]
 # license: AGPL-3.0-only
@@ -12,7 +12,7 @@
 # [확인] tests/test_probe.py, tests/test_loop_e2e.py, tests/test_evolve.py의 스키마 및 직렬화 단언으로 검증한다.
 # [한계] 파일시스템 입출력이나 하위 프로세스 호출은 수행하지 않으며 순수 메모리 데이터 표현만 다룬다.
 
-"""Immutable domain models for domain-refactor."""
+"""Immutable domain models for refactoring-domain."""
 
 from __future__ import annotations
 

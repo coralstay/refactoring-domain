@@ -1,5 +1,5 @@
 # ---
-# title: domain-refactor-pyproject
+# title: refactoring-domain-pyproject
 # description: Ruff 린터 및 Python 3.9+ 프로젝트 설정 (결정론적 import 분류 · 줄 길이 · 정적 검사)
 # authors: [coralstay, ai-antigravity]
 # license: AGPL-3.0-only
@@ -17,8 +17,8 @@ src = ["."]
 select = ["E4", "E7", "E9", "F", "W", "I", "B", "UP", "C4", "RUF100"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["domain_refactor", "tests"]
+known-first-party = ["refactoring_domain", "tests"]
 
 [tool.coverage.run]
 branch = true
-source = ["domain_refactor"]
+source = ["refactoring_domain"]

@@ -1,6 +1,6 @@
 # ---
-# title: domain-refactor-scaffolder
-# description: 대상 저장소에 .domain-refactor/ 영구 원장(config.json·invariants.md·seeds.jsonl·triage.jsonl)과 보편 정형/차분 템플릿 배치(init)
+# title: refactoring-domain-scaffolder
+# description: 대상 저장소에 .refactoring-domain/ 영구 원장(config.json·invariants.md·seeds.jsonl·triage.jsonl)과 보편 정형/차분 템플릿 배치(init)
 # authors: [coralstay, ai-antigravity]
 # license: AGPL-3.0-only
 # status: draft
@@ -8,18 +8,18 @@
 # updated_date: '2026-12-20'
 # ---
 # [왜] 어느 저장소에서나 동일한 구조로 반례 주도 도메인 리팩토링 루프를 즉시 시작할 수 있도록 초기 원장과 업종 중립 템플릿을 비파괴적으로 배치한다.
-# [동작] 기존 파일은 덮어쓰지 않고(--force 지정 시에만 덮어쓰기) .domain-refactor/ 4종 파일과 선택된 보편 템플릿(tla·alloy·lean4·z3·oracle)을 복사한다.
+# [동작] 기존 파일은 덮어쓰지 않고(--force 지정 시에만 덮어쓰기) .refactoring-domain/ 4종 파일과 선택된 보편 템플릿(tla·alloy·lean4·z3·oracle)을 복사한다.
 # [확인] tests/test_loop_e2e.py에서 init 실행 후 파일 생성, 중복 실행 시 기존 시드·승인 파일 보호, --dry-run 무변경 동작을 검증한다.
 # [한계] 대상 저장소의 언어별 실제 어댑터 연결 명령(reference_cmd/candidate_cmd)은 저장소 구조에 맞게 사용자가 config.json에 지정한다.
 
-"""Non-destructive initializer (`init`) deploying .domain-refactor/ ledger and universal templates."""
+"""Non-destructive initializer (`init`) deploying .refactoring-domain/ ledger and universal templates."""
 
 from __future__ import annotations
 
 from pathlib import Path
 from typing import Any
 
-from domain_refactor.ledger import (
+from refactoring_domain.ledger import (
     CONFIG_FILE,
     INVARIANTS_FILE,
     LEDGER_DIR_NAME,
@@ -121,7 +121,7 @@ def init_repository(
     force: bool = False,
     dry_run: bool = False,
 ) -> tuple[str, dict[str, Any], list[dict[str, Any]]]:
-    """Initialize .domain-refactor/ persistent ledger files and optional universal templates."""
+    """Initialize .refactoring-domain/ persistent ledger files and optional universal templates."""
     template_dir = templates_root()
     default_config: dict[str, Any] = {
         "schema_version": 1,

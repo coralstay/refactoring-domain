@@ -1,5 +1,5 @@
 # ---
-# title: domain-refactor-test-cli-contract
+# title: refactoring-domain-test-cli-contract
 # description: CLI-01~CLI-09 및 AE-01~AE-09 블랙박스 계약 테스트(표준 도움말 · 버전 · NO_COLOR · JSON 봉투 · NDJSON · --from-stdin · SIGPIPE 141)
 # authors: [coralstay, ai-antigravity]
 # license: AGPL-3.0-only
@@ -8,11 +8,11 @@
 # updated_date: '2026-12-20'
 # ---
 # [왜] cli-audit 및 에이전트 파이프 통합 시 CLI-01~CLI-09 규격 위반이 없음을 서브프로세스 블랙박스 실행으로 보증한다.
-# [동작] domain-refactor.py를 별도 프로세스로 실행해 --help, --version, 알 수 없는 플래그, NO_COLOR, JSON/NDJSON 출력, --from-stdin 상한, 닫힌 파이프를 검증한다.
-# [확인] python3 -B -m unittest tests/test_cli_contract.py -v 및 cli-audit ./domain-refactor.py --help-contract --broken-pipe --strict 통과로 확인한다.
+# [동작] refactoring-domain.py를 별도 프로세스로 실행해 --help, --version, 알 수 없는 플래그, NO_COLOR, JSON/NDJSON 출력, --from-stdin 상한, 닫힌 파이프를 검증한다.
+# [확인] python3 -B -m unittest tests/test_cli_contract.py -v 및 cli-audit ./refactoring-domain.py --help-contract --broken-pipe --strict 통과로 확인한다.
 # [한계] PTY 환경의 세부 컬러 출력 검사는 외부 cli-audit 도구에서 함께 검증한다.
 
-"""Black-box CLI-01..CLI-09 contract tests for domain-refactor."""
+"""Black-box CLI-01..CLI-09 contract tests for refactoring-domain."""
 
 from __future__ import annotations
 
@@ -25,11 +25,11 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from domain_refactor import TOOL_NAME, __version__
-from domain_refactor.runtime import MAX_STDIN_BYTES
+from refactoring_domain import TOOL_NAME, __version__
+from refactoring_domain.runtime import MAX_STDIN_BYTES
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
-_ENTRYPOINT = _REPO_ROOT / "domain-refactor.py"
+_ENTRYPOINT = _REPO_ROOT / "refactoring-domain.py"
 _ANSI_RE = re.compile(r"\x1b\[")
 
 

@@ -1,18 +1,18 @@
 # ---
-# title: domain-refactor-evolve
-# description: 외부 루프 도구 진화 검증기(req-lint · mechanical-refactor · domain-refactor 회귀 코퍼스 실행 및 기준선 대비 회귀·개선 판정)
+# title: refactoring-domain-evolve
+# description: 외부 루프 도구 진화 검증기(req-lint · refactoring-mechanical · refactoring-domain 회귀 코퍼스 실행 및 기준선 대비 회귀·개선 판정)
 # authors: [coralstay, ai-antigravity]
 # license: AGPL-3.0-only
 # status: draft
 # created_date: '2026-12-20'
 # updated_date: '2026-12-20'
 # ---
-# [왜] 실전 저장소에서 추출된 오탐·미탐·누락 규칙 픽스처(tool_gap)를 누적 실행해 도구 3종(req-lint·mechanical-refactor·domain-refactor) 자체가 회귀 없이 발전하는지 실측한다.
+# [왜] 실전 저장소에서 추출된 오탐·미탐·누락 규칙 픽스처(tool_gap)를 누적 실행해 도구 3종(req-lint·refactoring-mechanical·refactoring-domain) 자체가 회귀 없이 발전하는지 실측한다.
 # [동작] 코퍼스 디렉터리 아래 fixture.json을 탐색해 안전한 플레이스홀더 치환과 shell=False 실행으로 종료 코드·JSON 경로·출력을 단언하고, 기준선 파일과 대조해 회귀/개선을 집계한다.
 # [확인] tests/test_evolve.py에서 신규 픽스처 실패->수정 후 개선(improvement) 전환 및 기존 통과 픽스처 회귀(regression) 차단을 검증한다.
 # [한계] 호스트에 설치되지 않은 대상 도구 픽스처는 미설치(SKIP) 처리하며, --strict 모드에서는 미설치 도구도 실패로 판정한다.
 
-"""Outer-loop cross-tool regression corpus runner for req-lint, mechanical-refactor, domain-refactor."""
+"""Outer-loop cross-tool regression corpus runner for req-lint, refactoring-mechanical, refactoring-domain."""
 
 from __future__ import annotations
 
@@ -25,17 +25,17 @@ import time
 from pathlib import Path
 from typing import Any
 
-from domain_refactor.ledger import read_json_file
-from domain_refactor.models import FixtureOutcome
-from domain_refactor.runtime import EXIT_USAGE, CliRuntimeError
+from refactoring_domain.ledger import read_json_file
+from refactoring_domain.models import FixtureOutcome
+from refactoring_domain.runtime import EXIT_USAGE, CliRuntimeError
 
 DEFAULT_FIXTURE_TIMEOUT = 30
 
 
-def _resolve_tool_binary(tool_name: str, domain_refactor_entry: Path) -> str | None:
+def _resolve_tool_binary(tool_name: str, refactoring_domain_entry: Path) -> str | None:
     """Resolve a workspace tool executable safely without shell expansion."""
-    if tool_name == "domain-refactor":
-        return str(domain_refactor_entry)
+    if tool_name == "refactoring-domain":
+        return str(refactoring_domain_entry)
     bin_dir = Path.home() / "githubs" / "bin"
     direct = bin_dir / tool_name
     if direct.exists() and os.access(direct, os.X_OK):
@@ -87,7 +87,7 @@ def _discover_fixtures(corpus_root: Path) -> list[Path]:
 def _expand_command(
     raw_command: list[Any],
     fixture_dir: Path,
-    domain_refactor_entry: Path,
+    refactoring_domain_entry: Path,
 ) -> tuple[list[str] | None, str | None]:
     """Substitute trusted placeholders in a fixture command list (no shell evaluation)."""
     expanded: list[str] = []
@@ -96,13 +96,13 @@ def _expand_command(
         if token_text == "{python}":
             expanded.append(sys.executable)
             continue
-        if token_text == "{domain-refactor}":
+        if token_text == "{refactoring-domain}":
             expanded.append(sys.executable)
-            expanded.append(str(domain_refactor_entry))
+            expanded.append(str(refactoring_domain_entry))
             continue
-        if token_text in {"{req-lint}", "{mechanical-refactor}"}:
+        if token_text in {"{req-lint}", "{refactoring-mechanical}"}:
             tool_name = token_text.strip("{}")
-            resolved = _resolve_tool_binary(tool_name, domain_refactor_entry)
+            resolved = _resolve_tool_binary(tool_name, refactoring_domain_entry)
             if resolved is None:
                 return None, f"대상 도구 미설치: {tool_name}"
             expanded.append(resolved)
@@ -207,13 +207,13 @@ def _run_fixture_subprocess(
 def _execute_single_fixture(
     manifest_path: Path,
     manifest: dict[str, Any],
-    domain_refactor_entry: Path,
+    refactoring_domain_entry: Path,
     *,
     baseline_status: str | None,
     strict: bool,
 ) -> FixtureOutcome:
     fixture_id = str(manifest.get("id", manifest_path.parent.name))
-    target_tool = str(manifest.get("target_tool", "domain-refactor"))
+    target_tool = str(manifest.get("target_tool", "refactoring-domain"))
     category = str(manifest.get("category", "regression"))
     raw_command = manifest.get("command")
     if not isinstance(raw_command, list) or not raw_command:
@@ -223,7 +223,7 @@ def _execute_single_fixture(
             "fixture.json의 command는 비어 있지 않은 문자열 목록이어야 합니다.",
         )
 
-    argv, expand_error = _expand_command(raw_command, manifest_path.parent, domain_refactor_entry)
+    argv, expand_error = _expand_command(raw_command, manifest_path.parent, refactoring_domain_entry)
     if expand_error or argv is None:
         status = "FAIL" if strict else "SKIP"
         return FixtureOutcome(
@@ -280,7 +280,7 @@ def _summarize_evolve_outcomes(
 
 def run_evolve_corpus(
     corpus_dir: str,
-    domain_refactor_entry: Path,
+    refactoring_domain_entry: Path,
     *,
     tool_filter: str | None = None,
     baseline_path: str | None = None,
@@ -302,7 +302,7 @@ def run_evolve_corpus(
     for manifest_path in _discover_fixtures(corpus_root):
         manifest = read_json_file(manifest_path, required=True)
         assert manifest is not None
-        target_tool = str(manifest.get("target_tool", "domain-refactor"))
+        target_tool = str(manifest.get("target_tool", "refactoring-domain"))
         if tool_filter and target_tool != tool_filter:
             continue
         fixture_id = str(manifest.get("id", manifest_path.parent.name))
@@ -310,7 +310,7 @@ def run_evolve_corpus(
             _execute_single_fixture(
                 manifest_path,
                 manifest,
-                domain_refactor_entry,
+                refactoring_domain_entry,
                 baseline_status=baseline_map.get(fixture_id),
                 strict=strict,
             )

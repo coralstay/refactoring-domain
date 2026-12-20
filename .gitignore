@@ -7,6 +7,6 @@ __pycache__/
 htmlcov/
 *.egg-info/
 .DS_Store
-.domain-refactor/last_run.json
-.domain-refactor/tool-fixtures/
+.refactoring-domain/last_run.json
+.refactoring-domain/tool-fixtures/
 *.bak

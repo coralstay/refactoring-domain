@@ -1,6 +1,6 @@
 # ---
-# title: domain-refactor-tests-pkg
-# description: domain-refactor 테스트 패키지 초기화 모듈
+# title: refactoring-domain-tests-pkg
+# description: refactoring-domain 테스트 패키지 초기화 모듈
 # authors: [coralstay, ai-antigravity]
 # license: AGPL-3.0-only
 # status: draft
@@ -12,4 +12,4 @@
 # [확인] python3 -B -m unittest discover -s tests 실행으로 확인한다.
 # [한계] 테스트 실행 로직을 포함하지 않는다.
 
-"""Test suite package for domain-refactor."""
+"""Test suite package for refactoring-domain."""

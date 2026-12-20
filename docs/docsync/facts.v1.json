@@ -2,7 +2,7 @@
   "license": "AGPL-3.0-only",
   "live_code": {},
   "overall_status": "PASS",
-  "repository": "coralstay/domain-refactor",
+  "repository": "coralstay/refactoring-domain",
   "schema_version": 1,
   "snapshots": []
 }

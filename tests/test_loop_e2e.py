@@ -1,5 +1,5 @@
 # ---
-# title: domain-refactor-test-loop-e2e
+# title: refactoring-domain-test-loop-e2e
 # description: 반례 주도 내부 루프 종단 검증(init · run 시드 차분 반례 검출 · 100% 시드 재현 · code_bug 래칫 · spec_gap 승인 해시 · 작업 트리 신선도 · 사고 편입)
 # authors: [coralstay, ai-antigravity]
 # license: AGPL-3.0-only
@@ -22,8 +22,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from domain_refactor.checker import check_convergence
-from domain_refactor.ledger import (
+from refactoring_domain.checker import check_convergence
+from refactoring_domain.ledger import (
     CONFIG_FILE,
     INVARIANTS_FILE,
     SEEDS_FILE,
@@ -31,10 +31,10 @@ from domain_refactor.ledger import (
     read_jsonl_file,
     write_json_file,
 )
-from domain_refactor.oracle import run_verification_loop
-from domain_refactor.runtime import CliRuntimeError
-from domain_refactor.scaffolder import init_repository
-from domain_refactor.triage import (
+from refactoring_domain.oracle import run_verification_loop
+from refactoring_domain.runtime import CliRuntimeError
+from refactoring_domain.scaffolder import init_repository
+from refactoring_domain.triage import (
     IncidentImportOptions,
     ResolveOptions,
     approve_invariants,
@@ -94,7 +94,7 @@ class InnerLoopEndToEndTests(unittest.TestCase):
             "schema_version": 1,
             "domain_paths": ["domain"],
             "req_file": None,
-            "invariants_file": ".domain-refactor/invariants.md",
+            "invariants_file": ".refactoring-domain/invariants.md",
             "require_human_approval": True,
             "max_impurities": 0,
             "differential_oracle": {

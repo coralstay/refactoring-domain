@@ -1,6 +1,6 @@
 ---
 title: docsync-verification
-description: 'coralstay/domain-refactor 표준 기계 실측 검증 및 문서일치 리포트 (docsync v2)'
+description: 'coralstay/refactoring-domain 표준 기계 실측 검증 및 문서일치 리포트 (docsync v2)'
 authors: [coralstay, ai-antigravity]
 license: AGPL-3.0-only
 status: draft
@@ -8,7 +8,7 @@ created_date: '2026-12-19'
 updated_date: '2026-12-19'
 ---
 
-# 표준 기계 실측 검증 리포트 (`coralstay/domain-refactor`)
+# 표준 기계 실측 검증 리포트 (`coralstay/refactoring-domain`)
 
 <!-- [왜] 수작업 문서 전사 드리프트를 차단하고 프로젝트 유형별 문서 포맷과 실측 스냅샷을 통일한다. -->
 <!-- [동작] docsync가 오프라인 원시 산출물(XML/JSON)만 재파싱해 facts.v1.json에서 결정론적으로 생성한다. -->
@@ -19,10 +19,10 @@ updated_date: '2026-12-19'
 
 | 항목 | 값 |
 | :--- | :--- |
-| **대상 저장소** | `coralstay/domain-refactor` |
+| **대상 저장소** | `coralstay/refactoring-domain` |
 | **프로젝트 유형** | `cli_engine` |
 | **종합 판정** | **`PASS`** (`0/0` 스냅샷 통과) |
-| **단일 사실 원장 (`facts.v1.json`)** | `docs/docsync/facts.v1.json` (`SHA-256` `ffef69295ed6ad57...`) |
+| **단일 사실 원장 (`facts.v1.json`)** | `docs/docsync/facts.v1.json` (`SHA-256` `6a174e8652c1fddd...`) |
 | **증거 매니페스트 (`evidence.v1.json`)** | `docs/docsync/evidence.v1.json` |
 | **구 포맷 아카이브 (`.legacy`)** | `docs/.legacy` |
 
