@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "domain_paths": ["domain"],
+  "req_file": null,
+  "invariants_file": ".domain-refactor/invariants.md",
+  "require_human_approval": false,
+  "max_impurities": 0,
+  "differential_oracle": null,
+  "verifiers": [
+    {
+      "id": "z3-equiv-proof",
+      "kind": "z3",
+      "cmd": "python3 check_z3_equiv.py",
+      "required": true,
+      "expect_exit": 0,
+      "timeout_sec": 20
+    }
+  ]
+}

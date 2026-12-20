@@ -1,0 +1,6 @@
+(declare-const x Int)
+(declare-const delta Int)
+(define-fun old_rule ((a Int) (b Int)) Int (ite (< (+ a b) 0) 0 (+ a b)))
+(define-fun new_rule ((a Int) (b Int)) Int (ite (< a (- 0 b)) 0 (+ a b)))
+(assert (distinct (old_rule x delta) (new_rule x delta)))
+(check-sat)

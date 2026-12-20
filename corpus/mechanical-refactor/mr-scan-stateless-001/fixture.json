@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "mr-scan-stateless-001",
+  "target_tool": "mechanical-refactor",
+  "category": "cross_tool_contract",
+  "description": "mechanical-refactor scan --stateless scans a clean Python fixture repo deterministically",
+  "command": [
+    "{mechanical-refactor}",
+    "scan",
+    "{fixture_dir}/repo",
+    "--stateless",
+    "--json"
+  ],
+  "expect_exit": 0,
+  "expect_json_path": {
+    "summary.repositories": 1,
+    "summary.total_files": {
+      "min": 2
+    }
+  },
+  "timeout_sec": 30
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "rl-srs-valid-001",
+  "target_tool": "req-lint",
+  "category": "cross_tool_contract",
+  "description": "req-lint check passes a well-formed EARS specification with RFC 2119 normative verbs",
+  "command": [
+    "{req-lint}",
+    "check",
+    "{fixture_dir}/sample_srs.md",
+    "--format",
+    "json"
+  ],
+  "expect_exit": 0,
+  "expect_verdict": "PASS",
+  "expect_json_path": {
+    "summary.total_requirements": {
+      "min": 2
+    }
+  },
+  "timeout_sec": 30
+}

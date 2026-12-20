@@ -45,4 +45,4 @@ updated_date: '2026-12-20'
 | [`templates/Oracle.lean`](../templates/Oracle.lean) | `Lean 4` 불변식 정리 증명 + 줄 단위 `JSON` 오라클 최소 골격 |
 | [`templates/equiv_z3.py`](../templates/equiv_z3.py) | `Z3` `old_rule(x) != new_rule(x)` `UNSAT` 동치성 검사 최소 골격 |
 | [`templates/diff_adapter.py`](../templates/diff_adapter.py) | 언어 무관 줄 단위 `JSON` 표준 입출력 차분 어댑터 최소 골격 |
-| [`corpus/domain-refactor/`](../corpus/domain-refactor/) | `evolve` 기본 외부 루프 회귀 픽스처 2종(`dr-purity-clock-001`, `dr-clean-core-001`) |
+| [`corpus/`](../corpus/) | `evolve` 3종 도구 교차 회귀 픽스처 6종(`domain-refactor` 4종 + `Z3` 동치 증명 포함 · `req-lint` 1종 · `mechanical-refactor` 1종) |

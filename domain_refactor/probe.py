@@ -29,7 +29,7 @@ from pathlib import Path
 from domain_refactor.ledger import EXCLUDED_DIRS, is_quarantined_path, load_config
 from domain_refactor.models import CouplingPair, ImpurityFinding, ProbeReport, ToolAvailability
 
-_TEST_DIR_NAMES = frozenset({"tests", "test", "__tests__", "spec", "specs", "fixtures"})
+_TEST_DIR_NAMES = frozenset({"tests", "test", "__tests__", "spec", "specs", "fixtures", "corpus"})
 _DOMAIN_HINT_NAMES = frozenset({"domain", "core", "model", "models", "policies", "rules"})
 _TEXT_EXTS = frozenset(
     {".py", ".js", ".jsx", ".ts", ".tsx", ".java", ".kt", ".kts", ".rs", ".go", ".cs", ".swift"}
@@ -118,8 +118,8 @@ _HOST_TOOLS: tuple[tuple[str, str, tuple[str, ...], tuple[str, ...]], ...] = (
     ("source-header", "workspace", ("source-header",), ()),
     ("tla-tlc", "formal", ("tlc", "tla2tools"), ()),
     ("quint", "formal", ("quint",), ()),
-    ("alloy", "formal", ("alloy",), ()),
-    ("lean4", "formal", ("lean", "lake"), ()),
+    ("alloy", "formal", ("alloy", "alloy-analyzer"), ()),
+    ("lean4", "formal", ("lean", "lake", "elan"), ()),
     ("z3", "formal", ("z3",), ("z3",)),
     ("hypothesis", "property", (), ("hypothesis",)),
     ("crosshair", "symbolic", ("crosshair",), ("crosshair",)),
@@ -226,12 +226,15 @@ def resolve_domain_roots(
         roots: list[Path] = []
         relative_roots: list[str] = []
         for raw_path in explicit:
-            candidate = (resolved_repo / raw_path).resolve()
+            raw_candidate = resolved_repo / raw_path
+            if raw_candidate.is_symlink():
+                continue
+            candidate = raw_candidate.resolve()
             try:
                 relative = candidate.relative_to(resolved_repo).as_posix()
             except ValueError:
                 continue
-            if candidate.exists() and not candidate.is_symlink():
+            if candidate.exists():
                 roots.append(candidate)
                 relative_roots.append(relative)
         return "domain_core", roots, tuple(relative_roots)
@@ -604,6 +607,46 @@ def analyze_temporal_coupling(
     )
 
 
+def _safe_is_dir(path: Path) -> bool:
+    try:
+        return path.is_dir()
+    except OSError:
+        return False
+
+
+def _build_host_search_path() -> str:
+    extra_dirs = (
+        Path.home() / "githubs" / "bin",
+        Path.home() / ".local" / "bin",
+        Path.home() / ".elan" / "bin",
+        Path.home() / ".asdf" / "shims",
+        Path("/opt/homebrew/bin"),
+    )
+    parts = [item for item in os.environ.get("PATH", "").split(os.pathsep) if item]
+    prefix = [
+        str(directory)
+        for directory in extra_dirs
+        if _safe_is_dir(directory) and str(directory) not in parts
+    ]
+    return os.pathsep.join(prefix + parts)
+
+
+def _locate_python_module(module_name: str) -> str | None:
+    if importlib.util.find_spec(module_name) is not None:
+        return f"python:{module_name}"
+    asdf_pythons = Path.home() / ".asdf" / "installs" / "python"
+    if not _safe_is_dir(asdf_pythons):
+        return None
+    try:
+        candidates = sorted(asdf_pythons.glob(f"*/lib/python*/site-packages/{module_name}"))
+    except OSError:
+        return None
+    for candidate in candidates:
+        if candidate.exists():
+            return f"asdf:{candidate}"
+    return None
+
+
 def _locate_host_tool(
     binaries: tuple[str, ...],
     py_modules: tuple[str, ...],
@@ -614,17 +657,15 @@ def _locate_host_tool(
         if resolved:
             return resolved
     for module_name in py_modules:
-        if importlib.util.find_spec(module_name) is not None:
-            return f"python:{module_name}"
+        found_module = _locate_python_module(module_name)
+        if found_module is not None:
+            return found_module
     return None
 
 
 def detect_host_tools() -> list[ToolAvailability]:
     """Detect available workspace gates and universal formal/property verification tools."""
-    bin_dir = Path.home() / "githubs" / "bin"
-    search_path = os.environ.get("PATH", "")
-    if bin_dir.is_dir() and str(bin_dir) not in search_path.split(os.pathsep):
-        search_path = f"{bin_dir}{os.pathsep}{search_path}"
+    search_path = _build_host_search_path()
 
     found = [
         ToolAvailability(

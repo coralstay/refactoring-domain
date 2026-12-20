@@ -38,11 +38,21 @@ class EvolveOuterLoopTests(unittest.TestCase):
             strict=True,
         )
         self.assertEqual(verdict, "PASS")
-        self.assertEqual(summary["fixtures_total"], 2)
-        self.assertEqual(summary["passed"], 2)
+        self.assertEqual(summary["fixtures_total"], 6)
+        self.assertEqual(summary["passed"], 6)
         self.assertEqual(summary["failed"], 0)
         ids = {i["fixture_id"] for i in items}
-        self.assertEqual(ids, {"dr-purity-clock-001", "dr-clean-core-001"})
+        self.assertEqual(
+            ids,
+            {
+                "dr-purity-clock-001",
+                "dr-clean-core-001",
+                "dr-corpus-excluded-001",
+                "dr-z3-equiv-001",
+                "rl-srs-valid-001",
+                "mr-scan-stateless-001",
+            },
+        )
 
     def test_tool_gap_extraction_and_baseline_transitions(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

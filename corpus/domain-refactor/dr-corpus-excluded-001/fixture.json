@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "dr-corpus-excluded-001",
+  "target_tool": "domain-refactor",
+  "category": "false_positive_guard",
+  "description": "probe must exclude corpus/ fixture trees when scanning a repository root",
+  "command": [
+    "{domain-refactor}",
+    "probe",
+    "{fixture_dir}/repo",
+    "--skip-git",
+    "--strict",
+    "--json"
+  ],
+  "expect_exit": 0,
+  "expect_verdict": "PASS",
+  "expect_json_path": {
+    "summary.impurity_count": 0,
+    "summary.files_scanned": 1
+  },
+  "timeout_sec": 30
+}

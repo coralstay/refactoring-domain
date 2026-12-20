@@ -115,6 +115,18 @@ class ProbeTests(unittest.TestCase):
             self.assertEqual(report.files_scanned, 1)
             self.assertEqual(len(report.impurities), 0)
 
+    def test_corpus_directory_is_excluded_when_scanning_repo_root(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "src").mkdir()
+            (root / "src" / "pure.py").write_text("def ok(x: int) -> int:\n    return x\n", encoding="utf-8")
+            (root / "corpus").mkdir()
+            (root / "corpus" / "impure.py").write_text("import time\ntime.time()\n", encoding="utf-8")
+
+            report = probe_repository(root, ledger_dir_for(root), skip_git=True)
+            self.assertEqual(report.files_scanned, 1)
+            self.assertEqual(len(report.impurities), 0)
+
     def test_git_temporal_coupling_detects_cross_dir_cochanges(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

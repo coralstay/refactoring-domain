@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "dr-z3-equiv-001",
+  "target_tool": "domain-refactor",
+  "category": "formal_verifier_guard",
+  "description": "domain-refactor run executes real Z3 SMT-LIB 2 equivalence proof (old != new is unsat)",
+  "command": [
+    "{domain-refactor}",
+    "run",
+    "{fixture_dir}/repo",
+    "--dry-run",
+    "--json"
+  ],
+  "expect_exit": 0,
+  "expect_verdict": "PASS",
+  "expect_json_path": {
+    "summary.verifiers_passed": 1,
+    "summary.verifiers_failed": 0
+  },
+  "timeout_sec": 30
+}
