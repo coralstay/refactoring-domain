@@ -18,7 +18,7 @@ updated_date: '2026-12-20'
 - **소개**: **도메인 로직 리팩토링(Domain Refactoring) 전용** 무의존성 `Python 3.9+` 명령줄 인터페이스입니다. `req-lint` ➔ `refactoring-mechanical` ➔ `refactoring-domain` 3단 보편 파이프라인의 3축을 담당하며, **개별 저장소의 반례 주도 수렴 루프(내부 루프)**와 **도구 3종 자체의 회귀 코퍼스 진화 루프(외부 루프)**를 단일 원장(`.refactoring-domain/`)으로 연결합니다.
 - **실측 · 특징**: 시스템 `Python 3.9` 이상 표준 라이브러리 단독 실행(외부 패키지 의존성 `0`건 · 네트워크 호출 `0`건), 6개 서브커맨드(`init` · `probe` · `run` · `triage` · `check` · `evolve`), `NONDET-01`~`NONDET-05` 도메인 코어 비결정성 5요소 정적 스캐너, `Git` 시간적 결합도 분석기, 언어 무관 줄 단위 `JSON` 시드 차분 오라클 러너, `CONV-01`~`CONV-06` 상태 기반 수렴 게이트, `CLI-01`~`CLI-09` 및 `AE-01`~`AE-09` 규격 준수.
 - **설치 · CLI**: [`./refactoring-domain.py`](refactoring-domain.py) (`~/githubs/bin/refactoring-domain` 심볼릭 링크 · `v0.1.0`) · [`schemas/`](schemas/) 계약 5종 · [`templates/`](templates/) 업종 중립 보편 템플릿 8종 · [`corpus/`](corpus/) 3종 도구 교차 회귀 코퍼스 7종
-- **설계 · 운영 문서**: [상세 아키텍처 · 운영 가이드 (`docs/GUIDE.md`)](docs/GUIDE.md) · [보안 · 실행 경계 (`docs/security-boundary.md`)](docs/security-boundary.md) · [전체 문서 색인 (`docs/README.md`)](docs/README.md)
+- **설계 · 운영 문서**: [상세 아키텍처 · 운영 가이드 (`docs/GUIDE.md`)](docs/GUIDE.md) · [보안 · 실행 경계 (`docs/security-boundary.md`)](docs/security-boundary.md) · [전체 문서 색인 (`docs/README.md`)](docs/README.md) · [기술 스택 8종 추적 허브](docs/tech-stack/README.md)
 - **실측 · 근거**: [표준 검증 리포트 (`docs/docsync/VERIFICATION.md`)](docs/docsync/VERIFICATION.md) · [단일 사실 원장 (`docs/docsync/facts.v1.json`)](docs/docsync/facts.v1.json) · [참고 정본 (`docs/references.md`)](docs/references.md) · [`LICENSE`](LICENSE)
 
 ---
@@ -112,6 +112,7 @@ ruff check . && source-header lint --strict . && docsync check . --strict
 | **전체 문서 색인** | [`docs/README.md`](docs/README.md) | 저장소 내 문서 · 스키마 · 템플릿 · 코퍼스 통합 색인 |
 | **참고 정본 · 근거** | [`docs/references.md`](docs/references.md) | 연계 워크스페이스 도구 4종, 보편 검증 도구 출처 및 실무 근거 |
 | **표준 검증 리포트** | [`docs/docsync/VERIFICATION.md`](docs/docsync/VERIFICATION.md) | `docsync` 단일 사실 원장 기반 기계 실측 요약 |
+| **기술 스택 추적 허브** | [`docs/tech-stack/README.md`](docs/tech-stack/README.md) | 8종 기술 스택·공식 문서·표준/오픈소스 추적 지도 |
 
 ---
 
