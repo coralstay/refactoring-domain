@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "repo": "refactoring-domain",
+  "license": "AGPL-3.0-only",
+  "created_date": "2026-12-24",
+  "updated_date": "2026-12-24",
+  "overview_title": "refactoring-domain 기술 스택 · 공식 문서 · 표준·오픈소스 추적 허브",
+  "overview_description": "refactoring-domain의 반례 주도 이중 진화 루프 Python CLI, 줄 단위 JSON 차분 오라클, TLA+·Quint·Alloy 6·Lean 4·Z3 정형 검증 템플릿 및 하드닝 테스트 전 기술 스택 추적 지도",
+  "related_docs": [
+    {
+      "label": "상세 아키텍처 · 운영 가이드 (docs/GUIDE.md)",
+      "path": "../GUIDE.md"
+    },
+    {
+      "label": "보안 · 실행 경계 (docs/security-boundary.md)",
+      "path": "../security-boundary.md"
+    },
+    {
+      "label": "참고 정본 · 근거 (docs/references.md)",
+      "path": "../references.md"
+    },
+    {
+      "label": "표준 검증 리포트 (VERIFICATION.md)",
+      "path": "../docsync/VERIFICATION.md"
+    }
+  ],
+  "domains": [
+    {
+      "id": "01-python-cli-and-formal-templates",
+      "filename": "01-python-cli-and-formal-templates.md",
+      "title": "01. 무의존 Python 진화 루프 · 차분 오라클 · 정형 검증 템플릿",
+      "summary": "Python 3.9+ 표준 라이브러리 CLI, JSON Schema·줄 단위 JSON 차분 오라클, TLA+/Quint 상태 전이 템플릿, Alloy 6·Lean 4·Z3 SMT 정형 검증 템플릿"
+    },
+    {
+      "id": "02-verification-and-governance",
+      "filename": "02-verification-and-governance.md",
+      "title": "02. 시드 재현 하드닝 · 단위 테스트 · Ruff · 문서 일관성",
+      "summary": "비결정성 5요소 감사·시드 재현 원리, unittest 하드닝·계약 스위트, Ruff·coverage.py, docsync v2·source-header 계층"
+    }
+  ],
+  "technologies": [
+    {
+      "id": "python-stdlib-evolve",
+      "domain": "01-python-cli-and-formal-templates",
+      "name": "Python 3.9+ Standard Library (Counterexample-Driven Loop)",
+      "version": "Python 3.9+ (외부 런타임 의존성 0개)",
+      "category": "도메인 리팩토링 진화 CLI",
+      "role": "비결정성 5요소 정적 진단(NONDET-01~05), 사람 불변식 승인 SHA-256 잠금, 반례 주도 이중 진화 루프를 표준 라이브러리만으로 구현",
+      "official_doc_root": "https://docs.python.org/3/library/index.html",
+      "source_kind": "open_source",
+      "oss_repo": "https://github.com/python/cpython",
+      "oss_ref": "v3.12.8",
+      "used_in": [
+        {
+          "path": "refactoring-domain.py",
+          "note": "CLI 실행 진입점"
+        },
+        {
+          "path": "refactoring_domain",
+          "note": "비결정성 진단·오라클·진화 루프·원장 모듈 패키지"
+        }
+      ],
+      "official_doc_topics": [
+        {
+          "topic": "Python Standard Library (ast · hashlib · subprocess)",
+          "url": "https://docs.python.org/3/library/ast.html",
+          "principle": "AST 기반 비결정성 정적 진단과 shell=False 안전 외부 도구 호출"
+        }
+      ],
+      "oss_traces": []
+    },
+    {
+      "id": "json-schema-jsonl-oracle",
+      "domain": "01-python-cli-and-formal-templates",
+      "name": "JSON Schema & Line-Oriented JSONL Differential Oracle",
+      "version": "JSON Schema 2020-12 · JSONL Diff Oracle",
+      "category": "차분 오라클 · 영구 반례 시드",
+      "role": "구현 전후 출력을 줄 단위 JSON으로 1:1 대조하고 발견된 반례를 영구 seeds.jsonl 회귀 코퍼스로 편입",
+      "official_doc_root": "https://json-schema.org/draft/2020-12/json-schema-core",
+      "source_kind": "standard",
+      "used_in": [
+        {
+          "path": "schemas",
+          "note": "CLI 출력·원장·오라클 JSON Schema 디렉터리"
+        },
+        {
+          "path": "docs/GUIDE.md",
+          "note": "줄 단위 JSON 차분 오라클 및 이중 진화 루프 규약"
+        }
+      ],
+      "official_doc_topics": [
+        {
+          "topic": "JSON Schema Draft 2020-12",
+          "url": "https://json-schema.org/draft/2020-12/json-schema-core",
+          "principle": "오라클 입력·출력·승인 원장의 기계 검증 계약 강제"
+        }
+      ],
+      "oss_traces": []
+    },
+    {
+      "id": "tlaplus-quint",
+      "domain": "01-python-cli-and-formal-templates",
+      "name": "TLA+ & Quint (State-Transition Model Checking)",
+      "version": "TLA+ (TLC) · Quint Templates",
+      "category": "상태 전이 · 동시성 정형 검증",
+      "role": "순수 도메인 코어의 상태 전이 불변식 위반과 교착 반례를 모델 체커로 사전 탐색하는 템플릿·어댑터 제공",
+      "official_doc_root": "https://lamport.azurewebsites.net/tla/tla.html",
+      "source_kind": "open_source",
+      "oss_repo": "https://github.com/informalsystems/quint",
+      "oss_ref": "v0.22.0",
+      "used_in": [
+        {
+          "path": "templates",
+          "note": "spec.tla·spec.cfg·spec.qnt 정형 명세 템플릿 디렉터리"
+        },
+        {
+          "path": "docs/references.md",
+          "note": "TLA+/Quint 도입 근거 및 MongoDB 실무 회고 정리"
+        }
+      ],
+      "official_doc_topics": [
+        {
+          "topic": "Quint Specification Language",
+          "url": "https://quint-lang.org/docs/lang",
+          "principle": "상태 머신 불변식을 실행 가능한 시뮬레이터·모델 체커로 반증"
+        }
+      ],
+      "oss_traces": [
+        {
+          "label": "informalsystems/quint v0.22.0 태그",
+          "url": "https://github.com/informalsystems/quint/releases/tag/v0.22.0",
+          "note": "Quint 정형 명세 도구 참조 릴리스"
+        }
+      ]
+    },
+    {
+      "id": "alloy6-lean4-z3",
+      "domain": "01-python-cli-and-formal-templates",
+      "name": "Alloy 6 · Lean 4 · Z3 SMT Solver",
+      "version": "Alloy 6 · Lean 4 · Z3 Templates",
+      "category": "관계형 모델 · 정리 증명 · 동치성 판정",
+      "role": "관계형 다중성·권한 경계(Alloy 6), 소형 실행 오라클(Lean 4), 분기 규칙 동치성 UNSAT 판정(Z3) 템플릿 연계",
+      "official_doc_root": "https://lean-lang.org/documentation/",
+      "source_kind": "open_source",
+      "oss_repo": "https://github.com/Z3Prover/z3",
+      "oss_ref": "z3-4.13.4",
+      "used_in": [
+        {
+          "path": "templates",
+          "note": "model.als·Oracle.lean·equiv_z3.py 정형 검증 템플릿"
+        },
+        {
+          "path": "docs/references.md",
+          "note": "AWS Cedar Lean 4 검증 주도 개발 및 Alloy/Z3 채택 근거"
+        }
+      ],
+      "official_doc_topics": [
+        {
+          "topic": "Lean 4 Documentation",
+          "url": "https://lean-lang.org/documentation/",
+          "principle": "소형 참조 오라클 증명과 대량 차분 테스트 결합(AWS Cedar 패턴)"
+        },
+        {
+          "topic": "Z3 Theorem Prover Guide",
+          "url": "https://microsoft.github.io/z3guide/",
+          "principle": "old_rule(x) != new_rule(x)의 UNSAT 증명으로 분기 동치성 기계 판정"
+        }
+      ],
+      "oss_traces": [
+        {
+          "label": "Z3Prover/z3 z3-4.13.4 태그",
+          "url": "https://github.com/Z3Prover/z3/releases/tag/z3-4.13.4",
+          "note": "Z3 SMT 솔버 기준 릴리스"
+        }
+      ]
+    },
+    {
+      "id": "seed-deterministic-testing",
+      "domain": "02-verification-and-governance",
+      "name": "Seed-Deterministic Testing (FoundationDB / Hypothesis Principles)",
+      "version": "NONDET-01~05 · seeds.jsonl",
+      "category": "결정론적 재현 테스트",
+      "role": "시각·난수·해시 순서·전역 상태 등 5대 비결정성 원인을 정적 탐지하고 시드 100% 재현 반례 검증을 강제",
+      "official_doc_root": "https://hypothesis.readthedocs.io/en/latest/",
+      "source_kind": "standard",
+      "used_in": [
+        {
+          "path": "docs/references.md",
+          "note": "FoundationDB·TigerBeetle·Hypothesis 시드 재현 원리 정리"
+        },
+        {
+          "path": "tests/test_evolve_hardening.py",
+          "note": "진화 루프 시드·경계 하드닝 테스트"
+        }
+      ],
+      "official_doc_topics": [
+        {
+          "topic": "Property-Based & Deterministic Seed Testing",
+          "url": "https://hypothesis.readthedocs.io/en/latest/",
+          "principle": "무작위 반례를 고정 시드로 영구 보존해 회귀 재발 방지"
+        }
+      ],
+      "oss_traces": []
+    },
+    {
+      "id": "python-unittest-hardening",
+      "domain": "02-verification-and-governance",
+      "name": "Python unittest (Hardening · Ledger · CLI Contract)",
+      "version": "54/57 Passing (3 External-Tool Skips)",
+      "category": "단위 · 보안 하드닝 검증",
+      "role": "소스 무변경 경계·SHA-256 승인 잠금·오라클·CLI 계약을 오프라인 unittest 스위트로 검증",
+      "official_doc_root": "https://docs.python.org/3/library/unittest.html",
+      "source_kind": "standard",
+      "used_in": [
+        {
+          "path": "tests/test_checker_hardening.py",
+          "note": "정적 비결정성 검사기 하드닝 테스트"
+        },
+        {
+          "path": "tests/test_ledger_hardening.py",
+          "note": "사람 승인 SHA-256 해시 원장 무결성 테스트"
+        },
+        {
+          "path": "tests/test_cli_contract.py",
+          "note": "CLI 입출력·오류 봉투 계약 테스트"
+        }
+      ],
+      "official_doc_topics": [
+        {
+          "topic": "Python unittest",
+          "url": "https://docs.python.org/3/library/unittest.html",
+          "principle": "외부 정형 도구 미설치 환경에서도 핵심 루프·보안 계약을 오프라인 검증"
+        }
+      ],
+      "oss_traces": []
+    },
+    {
+      "id": "ruff-coverage",
+      "domain": "02-verification-and-governance",
+      "name": "Ruff & coverage.py",
+      "version": "Ruff (target py39, line-length 100) · branch coverage",
+      "category": "정적 린트 · 분기 커버리지",
+      "role": "Python 3.9 하위 호환 린트·import 정렬과 도메인 코어 분기 커버리지 기준 관리",
+      "official_doc_root": "https://docs.astral.sh/ruff/",
+      "source_kind": "open_source",
+      "oss_repo": "https://github.com/astral-sh/ruff",
+      "oss_ref": "0.14.10",
+      "used_in": [
+        {
+          "path": "pyproject.toml",
+          "note": "Ruff target-version=py39 및 coverage branch=true 설정"
+        }
+      ],
+      "official_doc_topics": [
+        {
+          "topic": "Ruff Configuration",
+          "url": "https://docs.astral.sh/ruff/configuration/",
+          "principle": "정적 린트와 코드 일관성 자동 검증"
+        }
+      ],
+      "oss_traces": []
+    },
+    {
+      "id": "docsync-source-header",
+      "domain": "02-verification-and-governance",
+      "name": "docsync v2 & source-header",
+      "version": "docsync v2 · source-header",
+      "category": "문서 일관성 · 4절 주석 정적 린트",
+      "role": "cli_engine 문서 매트릭스·원시 unittest/gitleaks 재파싱 및 전 파일 YAML 4절 주석 강제",
+      "official_doc_root": "https://github.com/coralstay/docsync",
+      "source_kind": "open_source",
+      "oss_repo": "https://github.com/coralstay/docsync",
+      "oss_ref": "72af3e40225236dafcda09ea668db8650ca8585f",
+      "used_in": [
+        {
+          "path": ".docsync.json",
+          "note": "cli_engine 매니페스트 및 원시 테스트/보안 수집기"
+        },
+        {
+          "path": ".source-header.json",
+          "note": "4절 주석 정적 린트 설정"
+        }
+      ],
+      "official_doc_topics": [
+        {
+          "topic": "docsync v2 Verification Engine",
+          "url": "https://github.com/coralstay/docsync",
+          "principle": "원시 XML/JSON 사실 원장과 문서 간 불일치 차단"
+        }
+      ],
+      "oss_traces": []
+    }
+  ]
+}
